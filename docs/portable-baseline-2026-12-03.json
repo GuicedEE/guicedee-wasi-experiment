@@ -1,0 +1,208 @@
+{
+  "source_commit": "450446b67780bc944842ebb0a15e75fbfd5ff5d9",
+  "run_date_utc": "2026-12-03",
+  "host": "Linux x86_64",
+  "java": "Oracle 25.0.5.1+4-LTS-20",
+  "python": "3.15.2",
+  "maven": "4.0.0-rc-7",
+  "wasmtime": "50.0.1",
+  "wasi_sdk": "34",
+  "selected_input_sha256": {
+    ".cache/jackson-sources/jackson-core-3.3.0-sources.jar": "a297eb4641231dbc0f3d8f196f6d70416618e3991b5d9a9309a7ba37704c8ad1",
+    ".cache/jackson-sources/jackson-databind-3.3.0-sources.jar": "f3fcbbf4e2a52840136294bc1edd046eefecdacf13007f1ced93396db5106a67",
+    ".cache/m2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar": "21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0",
+    ".cache/m2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar": "97b79ec3f2c0a6313a0c2df51ce1abdf8907e6531803467b81efcaaf99b35161",
+    ".cache/m2/com/guicedee/guicedee-bom/2.5.1/guicedee-bom-2.5.1.pom": "d5448ebf1db861566c56121606365386223787aed9ef6c67e040e04dc90279ac",
+    ".cache/m2/com/guicedee/modules/services/guice/2.5.1/guice-2.5.1.jar": "56cb67b7ee9ec5073f8091efbcddb0e02439c54f9a9756e6ee0decf9b64b4931",
+    ".cache/m2/org/teavm/teavm-classlib/0.13.0/teavm-classlib-0.13.0.jar": "2a75eca82c90b2f644bc540c70dcde4aafecd5043c3b91cbacebd2c667d7f4bb",
+    ".cache/m2/org/teavm/teavm-classlib/0.16.0/teavm-classlib-0.16.0.jar": "329fd2a9cfb3afb453070cb97c12adb5c0ee7b0d943b357188d7dbf9c6bf3dd5",
+    ".cache/m2/org/teavm/teavm-core/0.13.0/teavm-core-0.13.0.jar": "f5bb248b9f3b8a75af829a396d5f1e1e53d24b0c813484b158474c86e2d29436",
+    ".cache/m2/org/teavm/teavm-core/0.16.0/teavm-core-0.16.0.jar": "c94539912c1b951fa741aecfcb6b4acad75c2e2360dc8859b1edd0c44175608a",
+    ".cache/m2/org/teavm/teavm-core/0.16.0-guicedee-wasi-2/teavm-core-0.16.0-guicedee-wasi-2.jar": "22cd759eb4c1810586384ebf9dcd8559776b3462483e879f301a0896de450797",
+    ".cache/m2/org/teavm/teavm-core/0.16.0-guicedee-wasi-3/teavm-core-0.16.0-guicedee-wasi-3.jar": "1c1470fb3750f029f57fea252c358c47cabd1c52c6323b2f4ac144e66224b420",
+    ".cache/m2/tools/jackson/core/jackson-core/3.3.0/jackson-core-3.3.0.jar": "1496eda4c353276416bd4f672fb3f98be95fb4c86707e8ffcebe04425d63aa63",
+    ".cache/m2/tools/jackson/core/jackson-core/3.3.0-guicedee-wasi-1/jackson-core-3.3.0-guicedee-wasi-1.jar": "adcc2a25579e2165dcb3dcd9c2bc45175711c48c02b0f333ee0064ec0f1c7a70",
+    ".cache/m2/tools/jackson/core/jackson-databind/3.3.0/jackson-databind-3.3.0.jar": "856b7348bd08efe5791cf617cc3bed21f5f4a02569507c61e946666d13c33ba4",
+    ".cache/m2/tools/jackson/core/jackson-databind/3.3.0-guicedee-wasi-1/jackson-databind-3.3.0-guicedee-wasi-1.jar": "c6e55ca253c7ccd592b68a6b84bfcd27f5d26fb1b1cd939c9d0ba5c3879dc9e6",
+    ".cache/sources/teavm-core-0.16.0-sources.jar": "687cabf23e0d17a15be30fbc070809c2931714340aca224120fe31579f95519b",
+    ".tools/wasi-http-v0.2.0.tar.gz": "1296925df956a326b1a23dccb7bbcf7cd24b8e4618dd8e6bd8e7ed6e31e98acc",
+    ".tools/wasi-sdk-34.0-x86_64-linux.tar.gz": "b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4",
+    ".tools/wasi_snapshot_preview1.command.wasm": "0b4fe490390ecc9c2222f969f65b179e658a3327e005efd4ddc959766132a3c4",
+    ".tools/wasm-tools-1.263.0-x86_64-linux.tar.gz": "21c036c1740a0552124c79c6e2170cb61c5b016005671a6d5bc06cf642165431",
+    ".tools/wasmtime-v50.0.1-x86_64-linux.tar.xz": "685466455dd42a14774a86c36c8f2e45cbb9bd6d92a850139315df60a75498a5",
+    ".tools/wit-bindgen-0.63.0-x86_64-linux.tar.gz": "bf4efe883ab70d34a4740253911dda20caf895d58a003af58369506b04684cbe"
+  },
+  "local_results": {
+    "jvm": {
+      "status": "PASS",
+      "result_json_sha256": "39d9a6da7d31f452d84601927e09db62ab20bf74249fde1c0d7c1483b1e4c358",
+      "execution": "Oracle JVM",
+      "tests": 14
+    },
+    "baseline": {
+      "status": "PASS",
+      "result_json_sha256": "6ffb2dd05a159b058fe7652c57bd19b84f5e173ab210927250b627a0de77f149",
+      "wasm": "target/wasi/baseline/baseline.wasm",
+      "bytes": 329422,
+      "sha256": "edc9f0167ba8dc06dbf2ea158808952828e8792a8d7756709c76422568faca34",
+      "execution": "Wasmtime WASI command",
+      "markers": [
+        "WASI_BASELINE_OK sum=42 exception=caught"
+      ]
+    },
+    "c-http": {
+      "status": "PASS",
+      "result_json_sha256": "3b253d55302e193ce02ef3354c1e9d6c3aaeb16a660c52791ef082edd3cc4525",
+      "wasm": "target/c/c-http/http.wasm",
+      "bytes": 669045,
+      "sha256": "83c67d8163eb685623b222a523ad0a8a5024b58d6c6f3d06afb48e335de3b502",
+      "execution": "Wasmtime outbound WASI HTTP component",
+      "verified_requests": 120,
+      "markers": {
+        "WASI_HTTP_GET_POST_OK": true,
+        "WASI_HTTP_FAILURE_RECOVERY_OK": true,
+        "WASI_HTTP_CLEANUP_OK calls=129": true,
+        "WASI_HTTP_OK get post status transport timeout bounded-body cleanup": true
+      },
+      "expected_failure_controls": {
+        "http-leak": {
+          "resource_exhaustion_detected": true,
+          "exit_code": 1
+        },
+        "http-owned-options": {
+          "resource_exhaustion_detected": true,
+          "exit_code": 1
+        }
+      },
+      "fixture_cleanup": "server threads joined and sockets closed"
+    },
+    "c-guice-metadata": {
+      "status": "PASS",
+      "result_json_sha256": "3ae3d9d110d4490f5b4e38e14681dd2d808e7f82e930f98d88706e84765f1d1b",
+      "wasm": "target/c/c-guice-metadata/c-guice-metadata.wasm",
+      "bytes": 11744760,
+      "sha256": "b4df2bf82d47b860ba37735b9b2a81d8aa0650e58c0fa6abea74472ea83236f1",
+      "execution": "Wasmtime WASI command",
+      "markers": [
+        "WASI_GUICE_MINIMAL_OK constructor"
+      ]
+    },
+    "c-guice-scopes": {
+      "status": "PASS",
+      "result_json_sha256": "a8b44882ccf5cda89d41949d1e72d6ebe3e065db212ab610414ba554a5ce0595",
+      "wasm": "target/c/c-guice-scopes/c-guice-scopes.wasm",
+      "bytes": 12599356,
+      "sha256": "a564d4fdb4c7feb3be6fe3cc5a57c145673ef668b11b57425b67ae22284324f5",
+      "execution": "Wasmtime WASI command",
+      "markers": [
+        "WASI_GUICE_PROVIDERS_SINGLETON_OK",
+        "WASI_GUICE_SCOPE_LIFECYCLE_OK",
+        "WASI_GUICE_PROVISION_FAILURES_OK",
+        "WASI_GUICE_CLEANUP_FAILURES_OK",
+        "WASI_GUICE_SCOPE_THREADS_OK",
+        "WASI_GUICE_SCOPES_OK providers singleton scope cleanup failures isolation"
+      ]
+    },
+    "c-typed-http": {
+      "status": "PASS",
+      "result_json_sha256": "a665d7feab51cfbaa4b6ab21b60aaa237df40051918307926ee198ebcd6368ca",
+      "wasm": "target/c/c-typed-http/http.wasm",
+      "bytes": 52553395,
+      "sha256": "385c98333a2daed1422d5ae692f320e5856ef9b16a3cd5c08bde208940d94c03",
+      "execution": "Wasmtime outbound WASI HTTP component",
+      "verified_requests": 150,
+      "markers": {
+        "WASI_JACKSON_OK dto annotation generic-list unicode null malformed recovery": true,
+        "WASI_TYPED_HTTP_INJECTION_OK named provider singleton full-generic-types": true,
+        "WASI_TYPED_HTTP_FAILURES_OK prepare encode status decode timeout size stream recovery": true,
+        "WASI_TYPED_HTTP_CLEANUP_OK calls=150": true,
+        "WASI_TYPED_HTTP_OK jackson3 real-guice get post errors cleanup": true
+      },
+      "expected_failure_controls": {
+        "http-leak": {
+          "resource_exhaustion_detected": true,
+          "exit_code": 1
+        },
+        "http-owned-options": {
+          "resource_exhaustion_detected": true,
+          "exit_code": 1
+        }
+      },
+      "fixture_cleanup": "server threads joined and sockets closed"
+    },
+    "c-inbound-json": {
+      "status": "PASS",
+      "result_json_sha256": "e4ed04cddcabd3c03b73ad36c86e34f6773bb2155540b29b8587029bcf129559",
+      "wasm": "target/c/c-inbound-json/inbound.wasm",
+      "bytes": 12565346,
+      "sha256": "98a5e453672e82490fc7e25901cf05fbaa291d7d953809d41d89ef3480a0ab6b",
+      "execution": "Wasmtime inbound WASI HTTP reactor",
+      "wire_checks": 18,
+      "wire_sha256": "54e2dec15de9b406ff0e4afb7c0f9d9abe0c1aac5a69a1ff1d6b1096c75ed473"
+    }
+  },
+  "upstream_ci": {
+    "run_url": "https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/44818891217",
+    "probes": {
+      "baseline": {
+        "status": "PASS",
+        "result_json_sha256": "5114a84dc47b0b30d46edc0ea33bd9678e76312dbad83b5eca2ef76297a180fc"
+      },
+      "c-baseline": {
+        "status": "PASS",
+        "result_json_sha256": "84eb391e3f7548fccb524e2e0d882e4fb40978661944c10d82c7c9ea00894245"
+      },
+      "c-concurrency": {
+        "status": "PASS",
+        "result_json_sha256": "23032a6ed1cbefc9f4e9dcf2170b35cf70d8499cbba7a48b6a95e5d7e1056ace"
+      },
+      "c-guice-classlib": {
+        "status": "FAIL",
+        "result_json_sha256": "f9f6f40d1bbfa7b9ef8f6bdb92b392491f39f0bde862629ba2f54e835de1b4a8",
+        "failed_gate": "Java to C compilation",
+        "diagnostic_lines": 11,
+        "diagnostics_sha256": "cc283da8f1ab28a79a209b46acc5267ec676c0387b6febe0b8a1b475c92b2fc7"
+      },
+      "c-guice-compat": {
+        "status": "FAIL",
+        "result_json_sha256": "cd3f559ae6c76a8f56b48ffd160f3dbf9bce9160ece5fb5ecfdca48c6d4ef78f",
+        "failed_gate": "Java to C compilation",
+        "diagnostic_lines": 27,
+        "diagnostics_sha256": "5576838b5ce656390e2103180636bbc99874c940066b8b7ec2b0c86a6462b8a4"
+      },
+      "c-guice-minimal": {
+        "status": "FAIL",
+        "result_json_sha256": "5f8b490aa979bc2f9f669a46862a98d780e92c7ba3de557dcae5f02428306060",
+        "failed_gate": "Java to C compilation",
+        "diagnostic_lines": 35,
+        "diagnostics_sha256": "ad06d903349bb8dc70475baeda3682888bcb7e0b9180ca1cd308e3cbc4db9caa"
+      },
+      "c-reflection": {
+        "status": "PASS",
+        "result_json_sha256": "634cbee0b7e8f67e9888326f2e8cd25533fcd42834c3f5165044e3c8ec5f0560"
+      },
+      "c-runtime": {
+        "status": "PASS",
+        "result_json_sha256": "0c293d9a4bae70c74b0e5b07d47b8b7cdfc029609aa403dc8250a0e5f36142b7"
+      },
+      "guice": {
+        "status": "FAIL",
+        "result_json_sha256": "d4f010610052c83f519feeb2af26758be0e2d97b219c2bee46e94b6438392d2a",
+        "failed_gate": "WASI compilation",
+        "diagnostic_lines": 38,
+        "diagnostics_sha256": "39e6be7953d710e37a53ccb900b823e613ffec00efa9e665dd7112e819d76b94"
+      },
+      "guice-minimal": {
+        "status": "FAIL",
+        "result_json_sha256": "dcf90ea4aa46e955b7a9de7629da3266c6609792ad5f42e5da42c94dcd9c0c6e",
+        "failed_gate": "WASI compilation",
+        "diagnostic_lines": 38,
+        "diagnostics_sha256": "39e6be7953d710e37a53ccb900b823e613ffec00efa9e665dd7112e819d76b94"
+      },
+      "jvm": {
+        "status": "PASS",
+        "result_json_sha256": "131d2b7c2d55aadd1f7f6c32958f371d6bdf0ad4455045deac5fbd773f42a029"
+      }
+    }
+  }
+}

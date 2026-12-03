@@ -1,3 +1,4 @@
+import { startHostFixture } from './host-checks.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, mkdir, writeFile, rm } from 'node:fs/promises';
@@ -16,6 +17,8 @@ const loader = await readFile(local('./target/bundle/fixture.wasm-runtime.js'));
 const html = await readFile(local('./fixture/index.html'));
 const files = new Map([
   ['/', ['text/html', html]],
+  ['/host.js', ['application/javascript', await readFile(local('./fixture/host.js'))]],
+  ['/worker.js', ['application/javascript', await readFile(local('./fixture/worker.js'))]],
   ['/fixture.wasm', ['application/wasm', wasm]],
   ['/fixture.wasm-runtime.js', ['application/javascript', loader]],
   ['/invalid.wasm', ['application/wasm', Buffer.from('invalid module')]],
@@ -29,6 +32,7 @@ const server = createServer((req, res) => {
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const url = 'http://127.0.0.1:' + server.address().port;
+const host = await startHostFixture(server, url);
 const result = { status: 'FAIL', wasm: sha256(wasm), loader: sha256(loader), browsers: [] };
 try {
   for (const engine of [chromium, firefox]) {
@@ -39,7 +43,7 @@ try {
       const context = await browser.newContext();
       await context.tracing.start({ screenshots: true, snapshots: true });
       try {
-        for (const name of ['valid', 'missing', 'invalid']) {
+        for (const name of ['valid', 'missing', 'invalid', 'missing-import']) {
           const page = await context.newPage();
           const log = [];
           const errors = [];
@@ -54,7 +58,7 @@ try {
             instantiated: window.probe?.instance instanceof WebAssembly.Instance,
             value: window.probe?.exports.twice(13) ?? null,
           }));
-          const requestedPath = name === 'valid' ? '/fixture.wasm' : '/' + name + '.wasm';
+          const requestedPath = ['valid', 'missing-import'].includes(name) ? '/fixture.wasm' : '/' + name + '.wasm';
           assert(responses.some(res => res.path === requestedPath && res.status === (name === 'missing' ? 404 : 200)));
           assert.deepEqual(guest, { instantiated: name === 'valid', value: name === 'valid' ? 26 : null });
           assert.equal(log.includes('GUICED_BROWSER_READY'), name === 'valid');
@@ -62,6 +66,7 @@ try {
           record.cases.push({ name, status: expected, guest, responses, console: log });
           await page.close();
         }
+        record.host = await host.check(context);
       } finally {
         await context.tracing.stop({ path: output + engine.name() + '.zip' });
       }
@@ -71,6 +76,7 @@ try {
   }
   result.status = 'PASS';
 } finally {
+  await host.close();
   server.close();
   await once(server, 'close');
   await writeFile(output + 'result.json', JSON.stringify(result, null, 2) + '\n');

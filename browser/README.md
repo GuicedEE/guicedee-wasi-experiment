@@ -13,3 +13,16 @@ npm test
 ```
 
 Use `playwright install --with-deps chromium firefox` on a fresh Ubuntu CI runner. The local run used Oracle JDK 25.0.5.1, Maven 4.0.0-rc-7, Node.js 24.22.1 and Playwright 1.65.2. Its browser versions, bundle hashes, console and network observations are in the [qualification record](evidence/loader.json). Each run creates the module and runtime under `target/bundle/` and writes a result manifest and per-engine Playwright traces in `target/evidence/`. The verifier exits nonzero on assertion, launch or browser errors and closes its local server and browsers.
+
+## Browser host bridge
+
+The Wasm import `guicedHost.start(operation: i32, input: i32) -> i32` returns a positive request handle. Java allows one pending operation. The page owns the DOM, abort controller, socket and worker and calls the Wasm export `completeHost(handle, value)` on completion. Unknown operations, absent features and stale handles return −1. Network failure returns −2 and cancellation returns −3. This fixture reserves negative values for errors.
+
+| Operation | Result in the two-browser fixture |
+| --- | --- |
+| 1 · DOM | Writes the supplied number to the page and reads it back. |
+| 2–4 · Fetch | Reads 37 from a second loopback origin with CORS enabled. The browser rejects a response without an allow-origin header. An aborted slow request completes with −3. The endpoint receives neither the seeded cookie nor an authorization header. |
+| 5 · WebSocket | Opens a browser socket to the echo fixture, exchanges text and closes it. |
+| 6 · Worker | Posts a number to a dedicated browser worker, receives its incremented value and terminates the worker. |
+
+The verifier withholds the import to exercise a failed instantiation. It also checks an unsupported operation, a stale callback and an empty request table after cancellation. Host checks run with the same build and test commands as the loader checks. The server binds ephemeral loopback ports and closes both listeners after the run.

@@ -11,6 +11,16 @@ public final class BrowserFixture {
     }
 
     @JSExport
+    public static int requestHost(int operation, int value) {
+        return HostBridge.request(operation, value);
+    }
+
+    @JSExport
+    public static int completeHost(int handle, int value) {
+        return HostBridge.complete(handle, value);
+    }
+
+    @JSExport
     public static int twice(int value) {
         return Math.multiplyExact(value, 2);
     }

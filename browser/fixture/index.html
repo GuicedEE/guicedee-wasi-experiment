@@ -3,13 +3,20 @@
 <meta charset="utf-8">
 <title>Guiced browser fixture</title>
 <output id="status" aria-live="polite">Loading</output>
+<output id="host-output"></output>
 <script src="/fixture.wasm-runtime.js"></script>
 <script type="module">
+  import { createHost } from '/host.js';
   const status = document.getElementById("status");
   const cases = {missing: "/missing.wasm", invalid: "/invalid.wasm"};
   const mode = new URLSearchParams(location.search).get("case");
   try {
-    const guest = await TeaVM.wasmGC.load(cases[mode] ?? "/fixture.wasm");
+    const host = createHost({ document, apiOrigin: new URL(location.href).searchParams.get("api"),
+      getGuest: () => window.probe });
+    const guest = await TeaVM.wasmGC.load(cases[mode] ?? "/fixture.wasm", {
+      installImports(imports) { if (mode !== "missing-import") imports.guicedHost = host.imports; }
+    });
+    window.host = host;
     guest.exports.main([]);
     const doubled = guest.exports.twice(21);
     status.textContent = "Result " + doubled;

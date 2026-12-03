@@ -17,6 +17,29 @@
   </repositories>
   <dependencies>
     <dependency>
+      <groupId>guiced.net</groupId><artifactId>cdi</artifactId><version>2.7.0-20261129.185613-3</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency><groupId>jakarta.enterprise</groupId><artifactId>jakarta.enterprise.cdi-api</artifactId><version>4.1.0</version></dependency>
+    <dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>33.8.0-jre</version></dependency>
+    <dependency>
+      <groupId>guiced.net</groupId><artifactId>config</artifactId><version>2.7.0-20261129.185613-3</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net.services</groupId><artifactId>config-core</artifactId><version>2.7.0-20261129.185613-3</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net</groupId><artifactId>runtime-autoconfigure</artifactId><version>2.7.0-20261129.185613-4</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net.services</groupId><artifactId>guice</artifactId><version>2.7.0-20261129.185613-6</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency><groupId>jakarta.inject</groupId><artifactId>jakarta.inject-api</artifactId><version>2.0.1</version></dependency>
+    <dependency>
       <groupId>guiced.net</groupId><artifactId>client</artifactId><version>2.7.0-20261129.185613-5</version>
       <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
     </dependency>

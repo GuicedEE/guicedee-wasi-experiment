@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "wasm": "418927d61785c055d66914004072aa258671e835e37a1f9f00e281635328c8de",
-  "scopes": "4c3ac313e75aa55273ea23e4fd97a46883695a2e3c3cbd266cd67fc50a0308d5",
+  "wasm": "919af634c0a52a4982521e7e7db87b16704e261d7a54d4d83bc93ee8eff90a53",
+  "scopes": "119cee64f58f2bd700cef5555b20fbd62bdb06a7ccf84587c877291a90a565e3",
   "loader": "4fa1e0e0d686cc6e0a0d111e606cb876f7168bd695d9e3d639e7d5684453089b",
   "browsers": [
     {
@@ -160,6 +160,17 @@
             "timer-42"
           ],
           "delay": 5,
+          "configuration": [
+            2,
+            "/health/ready",
+            4,
+            "/health/live",
+            2,
+            "unsupported route",
+            -1,
+            2
+          ],
+          "cdi": "created,started,reused,destroyed,released",
           "lifecycle": "client lifecycle ok",
           "baud": 9600,
           "invalidBaud": -1,
@@ -344,6 +355,17 @@
             "timer-42"
           ],
           "delay": 5,
+          "configuration": [
+            2,
+            "/health/ready",
+            4,
+            "/health/live",
+            2,
+            "unsupported route",
+            -1,
+            2
+          ],
+          "cdi": "created,started,reused,destroyed,released",
           "lifecycle": "client lifecycle ok",
           "baud": 9600,
           "invalidBaud": -1,

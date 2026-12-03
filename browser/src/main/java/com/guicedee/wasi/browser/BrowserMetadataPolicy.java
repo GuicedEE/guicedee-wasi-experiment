@@ -9,6 +9,9 @@ public final class BrowserMetadataPolicy extends SimpleReflectionPolicy implemen
     @Override
     protected void setup() {
         System.out.println("Registering browser metadata");
+        selectClass("com.guicedee.wasi.browser.PageBean$Bean")
+                .reflectableMethods(namedEither("<init>", "start", "stop"));
+        selectClass("com.guicedee.wasi.browser.PageConfiguration").reflectableFields(named("attempts"));
         selectClass("com.guicedee.wasi.browser.MetadataFixture$Endpoint")
                 .foundByName().reflectableMethods(named("answer"));
     }

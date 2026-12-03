@@ -3,6 +3,21 @@ import assert from 'node:assert/strict';
 export async function checkComponents(page) {
   const result = await page.evaluate(async () => {
     const api = window.probe.exports;
+    const { dataset } = document.documentElement;
+    const readConfig = () => api.configuredAttempts(dataset.configKey ?? 'browser.attempts', dataset.configValue ?? null);
+    const readHealth = () => api.healthPath(dataset.healthPath ?? null);
+    const configuration = [readConfig(), readHealth()];
+    dataset.configValue = '4';
+    dataset.healthPath = '/health/live';
+    configuration.push(readConfig(), readHealth());
+    dataset.configKey = 'unregistered';
+    dataset.healthPath = 'https://example.invalid';
+    configuration.push(readConfig(), readHealth());
+    dataset.configKey = 'browser.attempts';
+    dataset.configValue = 'six';
+    configuration.push(readConfig());
+    delete dataset.configValue;
+    configuration.push(readConfig());
     const delay = api.timerDelay();
     if (delay !== 5) throw new Error('Guiced event timeout mismatch: ' + delay);
     const events = [];
@@ -14,9 +29,11 @@ export async function checkComponents(page) {
     }, delay));
     queueMicrotask(() => events.push('callback-' + api.timerCallback(13)));
     await fired;
-    return { events, delay, lifecycle: api.clientLifecycle(), baud: api.serialBaudRate('9600'),
+    return { events, delay, configuration, cdi: api.cdiLifecycle(), lifecycle: api.clientLifecycle(), baud: api.serialBaudRate('9600'),
       invalidBaud: api.serialBaudRate('42'), serialAvailable: 'serial' in navigator };
   });
+  assert.equal(result.cdi, "created,started,reused,destroyed,released");
+  assert.deepEqual(result.configuration, [2, '/health/ready', 4, '/health/live', 2, 'unsupported route', -1, 2]);
   assert.equal(result.lifecycle, 'client lifecycle ok');
   assert.deepEqual(result.events, ['callback-13', 'timer-42']);
   assert.equal(result.baud, 9600);

@@ -48,6 +48,19 @@ public final class BrowserFixture {
     }
 
     @JSExport
+    public static int configuredAttempts(String key, String override) throws NoSuchFieldException {
+        return PageConfiguration.attempts(key, override);
+    }
+
+    @JSExport
+    public static String healthPath(String override) {
+        return PageConfiguration.healthPath(override);
+    }
+
+    @JSExport
+    public static String cdiLifecycle() throws ReflectiveOperationException { return PageBean.check(); }
+
+    @JSExport
     public static int twice(int value) {
         return Math.multiplyExact(value, 2);
     }

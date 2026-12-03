@@ -12,3 +12,10 @@ e65813905451f326abaad49c241c041f7b80d9caf70377f51e4abaef2b833806  guiced/net/kot
 9cac94a383e9713fa3700b79dc7cc75d53419e150448c3dcd32048cda69aa217  guiced/net/fault-tolerance/2.7.0-SNAPSHOT/fault-tolerance-2.7.0-SNAPSHOT.jar
 f9b5732577820d4a8c6563a7a863c36daa8540ba38d354bc2cf3571ab0762f09  guiced/net/representations/xml-representation/2.7.0-SNAPSHOT/xml-representation-2.7.0-SNAPSHOT.jar
 c35aeb8e88aeba67d2e4081906f2424148f7403abd77a83b2efa0ff5b2146d89  guiced/net/rest-client/2.7.0-SNAPSHOT/rest-client-2.7.0-SNAPSHOT.jar
+f8ba2e1653aa6ee75e67dee8842da4cf738669755c5441a8bf25b44f88336c75  guiced/net/telemetry/2.7.0-SNAPSHOT/telemetry-2.7.0-SNAPSHOT.jar
+000020b218a0eca47c6f8e1182e0bac5e3d622e5e7a9ce7296dd679d91e17438  guiced/net/metrics/2.7.0-SNAPSHOT/metrics-2.7.0-SNAPSHOT.jar
+89af869eb7c6f7c2d37a010b844663af93227de8ed4435388b4e31d2516dae94  guiced/net/health/2.7.0-SNAPSHOT/health-2.7.0-SNAPSHOT.jar
+ac55195ca76d35356f1850dcac76fc7db5d816cbd347b8ea37f3f3d19474a9f6  guiced/net/jwt/2.7.0-SNAPSHOT/jwt-2.7.0-SNAPSHOT.jar
+8010c60676eb9f3f4b1cc6976050e23a099cfcbd45e98c2728b5f883753a4aed  guiced/net/services/microprofile-jwt-auth-api/2.7.0-SNAPSHOT/microprofile-jwt-auth-api-2.7.0-SNAPSHOT.jar
+85f4873c505a95b6d97f02eb5cbc2d872ade38b11ac90d8112786a29ad915292  guiced/net/service-registry/2.7.0-SNAPSHOT/service-registry-2.7.0-SNAPSHOT.jar
+86840d3d5ffb98afac10300b724be15ea0e447f475c8b19a992579c4ac4de68c  guiced/net/websockets/2.7.0-SNAPSHOT/websockets-2.7.0-SNAPSHOT.jar

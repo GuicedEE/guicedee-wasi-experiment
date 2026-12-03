@@ -23,7 +23,10 @@ export async function startHostFixture(server, pageOrigin) {
   await once(api, 'listening');
   const apiOrigin = 'http://127.0.0.1:' + api.address().port;
   const ws = new WebSocketServer({ server, path: '/echo' });
-  ws.on('connection', socket => socket.on('message', data => socket.send(data.toString())));
+  ws.on('connection', socket => socket.on('message', (data, binary) => {
+    if (!binary && data.toString() === 'fixture-close') { socket.close(1011, 'fixture failure'); return; }
+    socket.send(data, { binary });
+  }));
   return {
     async check(context) {
       const page = await context.newPage();
@@ -46,6 +49,26 @@ export async function startHostFixture(server, pageOrigin) {
           'BROWSER_GUICE_PROVIDERS_SINGLETON_OK', 'BROWSER_GUICE_SCOPE_LIFECYCLE_OK',
           'BROWSER_GUICE_PROVISION_FAILURES_OK', 'BROWSER_GUICE_CLEANUP_RECOVERY_OK',
         ]);
+        const socketLifecycle = await page.evaluate(async () => {
+          const connect = () => new Promise((resolve, reject) => {
+            const socket = new WebSocket(location.origin.replace(/^http/, 'ws') + '/echo');
+            socket.binaryType = 'arraybuffer';
+            socket.onopen = () => resolve(socket);
+            socket.onerror = () => reject(new Error('WebSocket connection failed'));
+          });
+          const first = await connect();
+          const failure = new Promise(resolve => { first.onclose = event => resolve(probe.exports.socketError(event.code)); });
+          first.send('fixture-close');
+          const failed = await failure;
+          const next = await connect();
+          const receive = new Promise(resolve => { next.onmessage = event => resolve(Array.from(new Uint8Array(event.data))); });
+          next.send(new Uint8Array([1, 27, 255]));
+          const bytes = await receive;
+          const closed = new Promise(resolve => { next.onclose = event => resolve(event.code); });
+          next.close(1000);
+          return { failed, bytes, closed: await closed };
+        });
+        assert.deepEqual(socketLifecycle, { failed: 'socket closed 1011', bytes: [1, 27, 255], closed: 1000 });
         const components = await checkComponents(page);
         const pendingCancel = page.waitForRequest(apiOrigin + '/ft-cancel');
         const running = page.evaluate(async origin => {
@@ -88,7 +111,7 @@ export async function startHostFixture(server, pageOrigin) {
         assert(hits.some(h => h.path === '/allowed'));
         assert(hits.some(h => h.path === '/denied'));
         assert(hits.every(h => !h.credentials && h.origin === pageOrigin));
-        return { ...checks, resilience, checkpoints, scopesInstantiated, components, metadata, cancelled: -3, active: 0, wire: hits.map(h => ({ path: h.path, credentials: h.credentials })) };
+        return { ...checks, socketLifecycle, resilience, checkpoints, scopesInstantiated, components, metadata, cancelled: -3, active: 0, wire: hits.map(h => ({ path: h.path, credentials: h.credentials })) };
       } finally { await page.close(); }
     },
     async close() {

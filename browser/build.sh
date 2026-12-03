@@ -18,3 +18,4 @@ done
   -Dprobe.targetType=WEBASSEMBLY_GC -Dprobe.outputDirectory="$PWD/browser/target/bundle" \
   -Dprobe.targetFileName=scopes.wasm process-classes
 (cd .cache/m2 && sha256sum --check ../../browser/guiced-inputs.sha256)
+node browser/generate-openapi-client.mjs

@@ -18,10 +18,12 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 /** Loopback-only JVM routes for the browser client and server boundary tests. */
 public final class FixtureServer implements VertxRouterConfigurator<FixtureServer>, ItemResource {
+    private final Vertx vertx;
     private final java.nio.file.Path fixture;
     private final java.nio.file.Path bundle;
 
-    private FixtureServer(java.nio.file.Path browser) {
+    private FixtureServer(Vertx vertx, java.nio.file.Path browser) {
+        this.vertx = vertx;
         fixture = browser.resolve("fixture");
         bundle = browser.resolve("target/bundle");
     }
@@ -42,6 +44,9 @@ public final class FixtureServer implements VertxRouterConfigurator<FixtureServe
         } catch (NoSuchMethodException e) { throw new IllegalStateException(e); }
         router.get("/invalid-json").handler(ctx -> ctx.response().end("{"));
         router.get("/slow-item").handler(ctx -> { /* caller cancels the outstanding request */ });
+        router.get("/readiness.js").handler(ctx -> send(ctx, bundle.resolve("readiness.js"), "application/javascript"));
+        new ServiceRoutes().register(router, vertx);
+        DiscoveryRoutes.register(vertx, router);
         return router;
     }
 
@@ -83,7 +88,7 @@ public final class FixtureServer implements VertxRouterConfigurator<FixtureServe
     public static void main(String[] args) throws Exception {
         var vertx = Vertx.vertx();
         try {
-            var service = new FixtureServer(java.nio.file.Path.of(args[0]).toAbsolutePath());
+            var service = new FixtureServer(vertx, java.nio.file.Path.of(args[0]).toAbsolutePath());
             var router = service.builder(Router.router(vertx));
             var server = vertx.createHttpServer().requestHandler(router).listen(0, "127.0.0.1").await();
             System.out.println("FIXTURE_ORIGIN=http://127.0.0.1:" + server.actualPort());

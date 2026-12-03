@@ -76,7 +76,7 @@ try {
           await page.close();
         }
         record.host = await host.check(context);
-        record.backend = await checkBackend(context, backend.origin);
+        record.backend = await checkBackend(context, backend.origin, url);
       } finally {
         await context.tracing.stop({ path: output + engine.name() + '.zip' });
       }

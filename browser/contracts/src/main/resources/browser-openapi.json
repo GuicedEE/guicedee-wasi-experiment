@@ -1,0 +1,13 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Guiced browser fixture", "version": "2.7.0-SNAPSHOT" },
+  "paths": {
+    "/health/ready": { "get": { "operationId": "readiness", "responses": {
+      "200": { "description": "Ready", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Readiness" } } } },
+      "503": { "description": "Unavailable" }
+    } } }
+  },
+  "components": { "schemas": { "Readiness": { "type": "object", "required": ["status"], "properties": {
+    "status": { "type": "string", "enum": ["UP", "DOWN"] }
+  } } } }
+}

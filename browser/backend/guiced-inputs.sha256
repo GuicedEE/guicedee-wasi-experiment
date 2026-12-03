@@ -6,3 +6,15 @@ f779b8bbcea700d85339faeacbcd7c66e4df73a60c58fc8d1a156ec233e45629  guiced/net/web
 a61fb0ed3f7ede9f756f1f2fd527a8b2832b95c63140c16cad8066e55fac97e5  guiced/net/services/apache-poi/2.7.0-SNAPSHOT/apache-poi-2.7.0-SNAPSHOT.jar
 2b9d3490a220a04c0f9d225f96a2b3cc5569fa41ffaee269bc565e8febeaac32  guiced/net/services/commons-math3/2.7.0-SNAPSHOT/commons-math3-2.7.0-SNAPSHOT.jar
 7b40f79eee3df139c98d2c0c04b3c400add1d3fbe6d1dc60275c54ac81b065ce  guiced/net/services/commons-collections4/2.7.0-SNAPSHOT/commons-collections4-2.7.0-SNAPSHOT.jar
+452e7cb8fdd2c71de465a8d3ba1bd57cd631209483257310b5c494a620789385  guiced/net/graphql/2.7.0-SNAPSHOT/graphql-2.7.0-SNAPSHOT.jar
+f88a08a6b04618f1753732c4681ced1f4a37b12f73882f48ab0da807f6153e8a  guiced/net/services/graphql-java/2.7.0-SNAPSHOT/graphql-java-2.7.0-SNAPSHOT.jar
+52fc5ccc6c9254000861e5c92900654c524312909fd9f976f93c7415abda51be  guiced/net/services/java-dataloader/2.7.0-SNAPSHOT/java-dataloader-2.7.0-SNAPSHOT.jar
+681424112da00e0bfe85769420667f42b57ab0f25d3eed9020dd288d51af664c  guiced/net/services/reactive-streams/2.7.0-SNAPSHOT/reactive-streams-2.7.0-SNAPSHOT.jar
+1f4a66d28d64c0d68aad898fbde82dbade46cddbc979601f3529ad219d425511  guiced/net/swagger-ui/2.7.0-SNAPSHOT/swagger-ui-2.7.0-SNAPSHOT.jar
+aa0560b7eeb9898732f4e230ec836784f9507317ab05909217d35840e50162f5  guiced/net/openapi/2.7.0-SNAPSHOT/openapi-2.7.0-SNAPSHOT.jar
+8fbb4a2fc82d3259e5f4b320579ed69e3592f86118cea15202d8da9b6ff95bda  guiced/net/services/swagger/2.7.0-SNAPSHOT/swagger-2.7.0-SNAPSHOT.jar
+89af869eb7c6f7c2d37a010b844663af93227de8ed4435388b4e31d2516dae94  guiced/net/health/2.7.0-SNAPSHOT/health-2.7.0-SNAPSHOT.jar
+ac55195ca76d35356f1850dcac76fc7db5d816cbd347b8ea37f3f3d19474a9f6  guiced/net/jwt/2.7.0-SNAPSHOT/jwt-2.7.0-SNAPSHOT.jar
+8010c60676eb9f3f4b1cc6976050e23a099cfcbd45e98c2728b5f883753a4aed  guiced/net/services/microprofile-jwt-auth-api/2.7.0-SNAPSHOT/microprofile-jwt-auth-api-2.7.0-SNAPSHOT.jar
+e3fb32f2c4bc7f8b34fa6f188d1351cd47e0ecd80450a402ef8a68464cf5c873  guiced/net/service-discovery/2.7.0-SNAPSHOT/service-discovery-2.7.0-SNAPSHOT.jar
+18f965f9f15854e07fd0d7e75c1a5cc7659f6d072df7bcdcb00db934c6c3a953  guiced/net/consul-service-resolver/2.7.0-SNAPSHOT/consul-service-resolver-2.7.0-SNAPSHOT.jar

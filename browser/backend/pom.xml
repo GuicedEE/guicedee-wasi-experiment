@@ -21,6 +21,60 @@
     </dependency>
   </dependencies></dependencyManagement>
   <dependencies>
+    <dependency><groupId>io.vertx</groupId><artifactId>vertx-consul-client</artifactId><version>5.2.3</version></dependency>
+    <dependency><groupId>io.vertx</groupId><artifactId>vertx-service-resolver</artifactId><version>5.2.3</version></dependency>
+    <dependency>
+      <groupId>guiced.net</groupId><artifactId>consul-service-resolver</artifactId><version>2.7.0-20261129.185613-3</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net</groupId><artifactId>service-discovery</artifactId><version>2.7.0-20261129.185613-4</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency><groupId>jakarta.json</groupId><artifactId>jakarta.json-api</artifactId><version>2.1.3</version></dependency>
+    <dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>33.8.0-jre</version></dependency>
+    <dependency><groupId>tools.jackson.core</groupId><artifactId>jackson-databind</artifactId><version>3.3.0</version></dependency>
+    <dependency><groupId>io.vertx</groupId><artifactId>vertx-auth-jwt</artifactId><version>5.2.3</version></dependency>
+    <dependency>
+      <groupId>guiced.net.services</groupId><artifactId>microprofile-jwt-auth-api</artifactId><version>2.7.0-20261129.185613-3</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net</groupId><artifactId>jwt</artifactId><version>2.7.0-20261129.185613-2</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net</groupId><artifactId>health</artifactId><version>2.7.0-20261129.185613-4</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net.services</groupId><artifactId>swagger</artifactId><version>2.7.0-20261129.185613-2</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net</groupId><artifactId>openapi</artifactId><version>2.7.0-20261129.185613-2</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net</groupId><artifactId>swagger-ui</artifactId><version>2.7.0-20261129.185613-2</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net.services</groupId><artifactId>reactive-streams</artifactId><version>2.7.0-20261129.185613-5</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net.services</groupId><artifactId>java-dataloader</artifactId><version>2.7.0-20261129.185613-2</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net.services</groupId><artifactId>graphql-java</artifactId><version>2.7.0-20261129.185613-2</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net</groupId><artifactId>graphql</artifactId><version>2.7.0-20261129.185613-2</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
     <dependency><groupId>com.guicedee.experimental</groupId><artifactId>browser-contracts</artifactId><version>0.1.0-SNAPSHOT</version></dependency>
     <dependency>
       <groupId>guiced.net</groupId><artifactId>client</artifactId><version>2.7.0-20261129.185613-5</version>

@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "wasm": "6108f8da080e4c2ca2aaf10d1f3cb0528462acc3edbb32ab353386bca2d353b1",
-  "scopes": "d8838a740d96daec8c6204ccbee7adb523653fd3d1dfca80e5214c59f220426f",
+  "wasm": "adec290d17cdc99da4cfabdd1371b396240325292a567066bc65abd6724eaaca",
+  "scopes": "ff62f1a82fb693b43e9351ebde9ca9da6b7298967b4cd7fdffeb24ae6f43bb8a",
   "loader": "4fa1e0e0d686cc6e0a0d111e606cb876f7168bd695d9e3d639e7d5684453089b",
   "browsers": [
     {
@@ -147,6 +147,15 @@
         "worker": 14,
         "unsupported": -1,
         "stale": -1,
+        "socketLifecycle": {
+          "failed": "socket closed 1011",
+          "bytes": [
+            1,
+            27,
+            255
+          ],
+          "closed": 1000
+        },
         "resilience": [
           {
             "state": "recovered",
@@ -296,6 +305,66 @@
           "client error"
         ],
         "cancelled": true,
+        "services": {
+          "graphql": "{\"name\":\"browser Ω\",\"enabled\":true}",
+          "invalidVariables": true,
+          "identity": [
+            401,
+            "fixture reader",
+            [
+              "preferred_username"
+            ],
+            false
+          ],
+          "operation": "readiness",
+          "states": [
+            [
+              200,
+              "UP"
+            ],
+            [
+              503,
+              "DOWN"
+            ],
+            [
+              200,
+              "UP"
+            ]
+          ],
+          "diagnostics": [
+            "disabled",
+            0,
+            204,
+            404,
+            400,
+            1,
+            3
+          ],
+          "registry": [
+            "/catalog/inventory",
+            "/catalog/alternate",
+            "",
+            ""
+          ]
+        },
+        "discovery": {
+          "entry": {
+            "path": "/catalog/inventory"
+          },
+          "item": {
+            "name": "inventory",
+            "enabled": true
+          },
+          "missing": 404,
+          "unavailable": 503,
+          "privateApi": 404,
+          "otherOriginDenied": true
+        },
+        "swagger": {
+          "document": "/openapi.json",
+          "request": "/health/ready",
+          "status": 200
+        },
         "receipts": [
           [
             "/",
@@ -344,6 +413,170 @@
           [
             "/absent-item",
             404
+          ],
+          [
+            "/graphql",
+            200
+          ],
+          [
+            "/graphql",
+            200
+          ],
+          [
+            "/identity",
+            401
+          ],
+          [
+            "/fixture/session",
+            204
+          ],
+          [
+            "/identity",
+            200
+          ],
+          [
+            "/openapi.json",
+            200
+          ],
+          [
+            "/readiness.js",
+            200
+          ],
+          [
+            "/fixture/readiness/up",
+            204
+          ],
+          [
+            "/health/ready",
+            200
+          ],
+          [
+            "/fixture/readiness/down",
+            204
+          ],
+          [
+            "/health/ready",
+            503
+          ],
+          [
+            "/fixture/readiness/up",
+            204
+          ],
+          [
+            "/health/ready",
+            200
+          ],
+          [
+            "/fixture/observation-count",
+            200
+          ],
+          [
+            "/fixture/observation-count",
+            200
+          ],
+          [
+            "/health/ready",
+            200
+          ],
+          [
+            "/observations",
+            204
+          ],
+          [
+            "/health/ready",
+            200
+          ],
+          [
+            "/unavailable-collector",
+            404
+          ],
+          [
+            "/observations",
+            400
+          ],
+          [
+            "/fixture/observation-count",
+            200
+          ],
+          [
+            "/swagger/index.html",
+            200
+          ],
+          [
+            "/swagger/swagger-ui.css",
+            200
+          ],
+          [
+            "/swagger/index.css",
+            200
+          ],
+          [
+            "/swagger/swagger-initializer.js",
+            200
+          ],
+          [
+            "/swagger/swagger-ui-standalone-preset.js",
+            200
+          ],
+          [
+            "/swagger/swagger-ui-bundle.js",
+            200
+          ],
+          [
+            "/openapi.json",
+            200
+          ],
+          [
+            "/swagger/favicon-32x32.png",
+            200
+          ],
+          [
+            "/swagger/favicon-32x32.png",
+            200
+          ],
+          [
+            "/health/ready",
+            200
+          ],
+          [
+            "/discovery/inventory",
+            200
+          ],
+          [
+            "/catalog/inventory",
+            200
+          ],
+          [
+            "/discovery/missing",
+            404
+          ],
+          [
+            "/discovery/empty",
+            503
+          ],
+          [
+            "/v1/health/service/inventory",
+            404
+          ],
+          [
+            "/",
+            200
+          ],
+          [
+            "/fixture.wasm-runtime.js",
+            200
+          ],
+          [
+            "/host.js",
+            200
+          ],
+          [
+            "/serial.js",
+            200
+          ],
+          [
+            "/fixture.wasm",
+            200
           ]
         ]
       }
@@ -488,6 +721,15 @@
         "worker": 14,
         "unsupported": -1,
         "stale": -1,
+        "socketLifecycle": {
+          "failed": "socket closed 1011",
+          "bytes": [
+            1,
+            27,
+            255
+          ],
+          "closed": 1000
+        },
         "resilience": [
           {
             "state": "recovered",
@@ -637,6 +879,66 @@
           "client error"
         ],
         "cancelled": true,
+        "services": {
+          "graphql": "{\"name\":\"browser Ω\",\"enabled\":true}",
+          "invalidVariables": true,
+          "identity": [
+            401,
+            "fixture reader",
+            [
+              "preferred_username"
+            ],
+            false
+          ],
+          "operation": "readiness",
+          "states": [
+            [
+              200,
+              "UP"
+            ],
+            [
+              503,
+              "DOWN"
+            ],
+            [
+              200,
+              "UP"
+            ]
+          ],
+          "diagnostics": [
+            "disabled",
+            0,
+            204,
+            404,
+            400,
+            1,
+            3
+          ],
+          "registry": [
+            "/catalog/inventory",
+            "/catalog/alternate",
+            "",
+            ""
+          ]
+        },
+        "discovery": {
+          "entry": {
+            "path": "/catalog/inventory"
+          },
+          "item": {
+            "name": "inventory",
+            "enabled": true
+          },
+          "missing": 404,
+          "unavailable": 503,
+          "privateApi": 404,
+          "otherOriginDenied": true
+        },
+        "swagger": {
+          "document": "/openapi.json",
+          "request": "/health/ready",
+          "status": 200
+        },
         "receipts": [
           [
             "/",
@@ -685,6 +987,170 @@
           [
             "/absent-item",
             404
+          ],
+          [
+            "/graphql",
+            200
+          ],
+          [
+            "/graphql",
+            200
+          ],
+          [
+            "/identity",
+            401
+          ],
+          [
+            "/fixture/session",
+            204
+          ],
+          [
+            "/identity",
+            200
+          ],
+          [
+            "/openapi.json",
+            200
+          ],
+          [
+            "/readiness.js",
+            200
+          ],
+          [
+            "/fixture/readiness/up",
+            204
+          ],
+          [
+            "/health/ready",
+            200
+          ],
+          [
+            "/fixture/readiness/down",
+            204
+          ],
+          [
+            "/health/ready",
+            503
+          ],
+          [
+            "/fixture/readiness/up",
+            204
+          ],
+          [
+            "/health/ready",
+            200
+          ],
+          [
+            "/fixture/observation-count",
+            200
+          ],
+          [
+            "/fixture/observation-count",
+            200
+          ],
+          [
+            "/health/ready",
+            200
+          ],
+          [
+            "/observations",
+            204
+          ],
+          [
+            "/health/ready",
+            200
+          ],
+          [
+            "/unavailable-collector",
+            404
+          ],
+          [
+            "/observations",
+            400
+          ],
+          [
+            "/fixture/observation-count",
+            200
+          ],
+          [
+            "/swagger/index.html",
+            200
+          ],
+          [
+            "/swagger/swagger-ui.css",
+            200
+          ],
+          [
+            "/swagger/index.css",
+            200
+          ],
+          [
+            "/swagger/swagger-initializer.js",
+            200
+          ],
+          [
+            "/swagger/swagger-ui-bundle.js",
+            200
+          ],
+          [
+            "/swagger/swagger-ui-standalone-preset.js",
+            200
+          ],
+          [
+            "/swagger/favicon-16x16.png",
+            200
+          ],
+          [
+            "/openapi.json",
+            200
+          ],
+          [
+            "/health/ready",
+            200
+          ],
+          [
+            "/discovery/inventory",
+            200
+          ],
+          [
+            "/catalog/inventory",
+            200
+          ],
+          [
+            "/discovery/missing",
+            404
+          ],
+          [
+            "/discovery/empty",
+            503
+          ],
+          [
+            "/v1/health/service/inventory",
+            404
+          ],
+          [
+            "/",
+            200
+          ],
+          [
+            "/fixture.wasm-runtime.js",
+            200
+          ],
+          [
+            "/host.js",
+            200
+          ],
+          [
+            "/serial.js",
+            200
+          ],
+          [
+            "/fixture.wasm",
+            200
+          ],
+          [
+            "/discovery/inventory",
+            403
           ]
         ]
       }

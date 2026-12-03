@@ -100,6 +100,13 @@ public final class BrowserFixture {
         return error.isClientError() ? "client error" : error.isServerError() ? "server error" : "transport error";
     }
 
+    @JSExport public static String displayClaim() { return ServiceContracts.displayClaim(); }
+    @JSExport public static String healthRoute() { return ServiceContracts.healthRoute(); }
+    @JSExport public static String observationPath(boolean consent) { return ServiceContracts.observationPath(consent); }
+    @JSExport public static int countObservation() { return ServiceContracts.countObservation(); }
+    @JSExport public static String visibleService(String name, String override) { return ServiceContracts.visibleService(name, override); }
+    @JSExport public static String socketError(int code) { return ServiceContracts.socketError(code); }
+
     @JSExport
     public static int twice(int value) {
         return Math.multiplyExact(value, 2);

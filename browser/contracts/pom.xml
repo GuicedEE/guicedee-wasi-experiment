@@ -1,0 +1,22 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.guicedee.experimental</groupId><artifactId>browser-contracts</artifactId><version>0.1.0-SNAPSHOT</version>
+  <properties><maven.compiler.release>25</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <repositories>
+    <repository>
+      <id>guicednet-snapshots</id><url>https://maven.guiced.net/snapshots/</url>
+      <releases><enabled>false</enabled></releases>
+      <snapshots><enabled>true</enabled><checksumPolicy>fail</checksumPolicy></snapshots>
+    </repository>
+  </repositories>
+  <dependencies>
+    <dependency><groupId>jakarta.ws.rs</groupId><artifactId>jakarta.ws.rs-api</artifactId><version>4.0.0</version></dependency>
+    <dependency>
+      <groupId>guiced.net</groupId><artifactId>rest-client</artifactId><version>2.7.0-20261129.185613-4</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+  </dependencies>
+  <build><plugins>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
+  </plugins></build>
+</project>

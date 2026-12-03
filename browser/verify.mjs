@@ -1,3 +1,4 @@
+import { startBackend, checkBackend } from './backend-checks.mjs';
 import { startHostFixture } from './host-checks.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -39,8 +40,10 @@ server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const url = 'http://127.0.0.1:' + server.address().port;
 const host = await startHostFixture(server, url);
+let backend;
 const result = { status: 'FAIL', wasm: sha256(wasm), scopes: sha256(scopes), loader: sha256(loader), browsers: [] };
 try {
+  backend = await startBackend();
   for (const engine of [chromium, firefox]) {
     const browser = await engine.launch(engine === chromium ? { channel: 'chromium' } : {});
     const record = { engine: engine.name(), version: browser.version(), cases: [] };
@@ -73,6 +76,7 @@ try {
           await page.close();
         }
         record.host = await host.check(context);
+        record.backend = await checkBackend(context, backend.origin);
       } finally {
         await context.tracing.stop({ path: output + engine.name() + '.zip' });
       }
@@ -82,6 +86,7 @@ try {
   }
   result.status = 'PASS';
 } finally {
+  await backend?.close();
   await host.close();
   server.close();
   await once(server, 'close');

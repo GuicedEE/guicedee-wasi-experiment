@@ -1,5 +1,7 @@
 package com.guicedee.wasi.browser;
 
+import com.guicedee.wasi.contracts.Item;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -19,7 +21,6 @@ import java.util.List;
 
 /** Closed DTO profile using explicit Java types and the representation library's boolean converter. */
 final class PageJsonCodec implements IJsonCodec {
-    record Item(String name, boolean enabled) {}
 
     private static final ParameterizedType ITEMS = new ParameterizedType() {
         public Type getRawType() { return List.class; }

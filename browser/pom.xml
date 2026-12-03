@@ -16,6 +16,7 @@
     </repository>
   </repositories>
   <dependencies>
+    <dependency><groupId>com.guicedee.experimental</groupId><artifactId>browser-contracts</artifactId><version>0.1.0-SNAPSHOT</version></dependency>
     <dependency>
       <groupId>guiced.net.representations</groupId><artifactId>xml-representation</artifactId><version>2.7.0-20261129.185613-4</version>
       <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>

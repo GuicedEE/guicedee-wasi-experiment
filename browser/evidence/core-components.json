@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "wasm": "11d8cd0167cf3a4f6215af1bd1f2060b56b0d1e20e919602da9c2c03e9e03a10",
-  "scopes": "8917a11628a11683456b36f425178c918374f99ea063c0319bb8b35b7ab458c5",
+  "wasm": "6108f8da080e4c2ca2aaf10d1f3cb0528462acc3edbb32ab353386bca2d353b1",
+  "scopes": "d8838a740d96daec8c6204ccbee7adb523653fd3d1dfca80e5214c59f220426f",
   "loader": "4fa1e0e0d686cc6e0a0d111e606cb876f7168bd695d9e3d639e7d5684453089b",
   "browsers": [
     {
@@ -278,6 +278,74 @@
             "credentials": false
           }
         ]
+      },
+      "backend": {
+        "instantiated": true,
+        "dom": 27,
+        "status": 200,
+        "item": "{\"name\":\"Ω\",\"enabled\":true}",
+        "workbook": [
+          200,
+          "Guiced/27",
+          422
+        ],
+        "badMedia": 415,
+        "malformed": "invalid JSON",
+        "missing": [
+          404,
+          "client error"
+        ],
+        "cancelled": true,
+        "receipts": [
+          [
+            "/",
+            200
+          ],
+          [
+            "/fixture.wasm-runtime.js",
+            200
+          ],
+          [
+            "/host.js",
+            200
+          ],
+          [
+            "/serial.js",
+            200
+          ],
+          [
+            "/fixture.wasm",
+            200
+          ],
+          [
+            "/sample.xlsx",
+            200
+          ],
+          [
+            "/workbook",
+            200
+          ],
+          [
+            "/workbook",
+            422
+          ],
+          [
+            "/item",
+            200
+          ],
+          [
+            "/item",
+            415
+          ],
+          [
+            "/invalid-json",
+            200
+          ],
+          [
+            "/absent-item",
+            404
+          ]
+        ]
       }
     },
     {
@@ -550,6 +618,74 @@
             "path": "/slow",
             "credentials": false
           }
+        ]
+      },
+      "backend": {
+        "instantiated": true,
+        "dom": 27,
+        "status": 200,
+        "item": "{\"name\":\"Ω\",\"enabled\":true}",
+        "workbook": [
+          200,
+          "Guiced/27",
+          422
+        ],
+        "badMedia": 415,
+        "malformed": "invalid JSON",
+        "missing": [
+          404,
+          "client error"
+        ],
+        "cancelled": true,
+        "receipts": [
+          [
+            "/",
+            200
+          ],
+          [
+            "/fixture.wasm-runtime.js",
+            200
+          ],
+          [
+            "/host.js",
+            200
+          ],
+          [
+            "/serial.js",
+            200
+          ],
+          [
+            "/fixture.wasm",
+            200
+          ],
+          [
+            "/sample.xlsx",
+            200
+          ],
+          [
+            "/workbook",
+            200
+          ],
+          [
+            "/workbook",
+            422
+          ],
+          [
+            "/item",
+            200
+          ],
+          [
+            "/item",
+            415
+          ],
+          [
+            "/invalid-json",
+            200
+          ],
+          [
+            "/absent-item",
+            404
+          ]
         ]
       }
     }

@@ -85,6 +85,22 @@ public final class BrowserFixture {
     }
 
     @JSExport
+    public static String itemEndpoint() {
+        return com.guicedee.wasi.contracts.ItemResource.class.getAnnotation(com.guicedee.rest.client.annotations.Endpoint.class).url();
+    }
+
+    @JSExport
+    public static String itemMethod() {
+        return com.guicedee.wasi.contracts.ItemResource.class.getAnnotation(com.guicedee.rest.client.annotations.Endpoint.class).method();
+    }
+
+    @JSExport
+    public static String httpFailure(int code) {
+        var error = new com.guicedee.rest.client.RestClientException(code, "fixture", "");
+        return error.isClientError() ? "client error" : error.isServerError() ? "server error" : "transport error";
+    }
+
+    @JSExport
     public static int twice(int value) {
         return Math.multiplyExact(value, 2);
     }

@@ -7,11 +7,11 @@ import org.teavm.model.instructions.InvocationType;
 import org.teavm.vm.spi.TeaVMHost;
 import org.teavm.vm.spi.TeaVMPlugin;
 
-/** Select Guice's existing reflection-only mode at compilation, so unreachable
- * dynamic bytecode generation can be eliminated. Interception remains unsupported
- * in this explicitly separate profile; no injection or scope implementation is replaced. */
+/** Select reflective construction. Only the prepared WASI AOP profile enables
+ * Guice's interceptor machinery and supplies a build-time enhancer. */
 public final class GuiceReflectionMode implements TeaVMPlugin {
     @Override public void install(TeaVMHost host) {
+        boolean preparedAop = Boolean.getBoolean("guicedee.wasi.preparedAop");
         ProbeReflectionPolicy.initialize(host.getResourceProvider());
         host.add((ClassHolderTransformer) (cls, context) -> {
             if (cls.getName().equals("org.teavm.runtime.reflect.MethodInfo")) {
@@ -43,18 +43,21 @@ public final class GuiceReflectionMode implements TeaVMPlugin {
                         ProgramEmitter.create(method, context.getHierarchy()).constantNull(method.getResultType()).returnValue();
                     } else if (method.getName().equals("enhancerBuilder")) {
                         var emitter = ProgramEmitter.create(method, context.getHierarchy());
-                        emitter.construct(UnsupportedOperationException.class,
-                                emitter.constant("Guice WASI reflection profile does not support interception")).raise();
+                        if (preparedAop) {
+                            emitter.invoke("com.guicedee.wasi.aop.PreparedServiceBuilder", "forType",
+                                    method.getResultType(), emitter.var(1, Class.class)).returnValue();
+                        } else {
+                            emitter.construct(UnsupportedOperationException.class,
+                                    emitter.constant("Guice WASI reflection profile does not support interception")).raise();
+                        }
                     }
                 }
-                System.out.println("Guice compatibility: reflective invokers selected; enhancer requests fail explicitly");
                 return;
             }
             if (!cls.getName().equals("com.google.inject.internal.InternalFlags")) return;
             var method = cls.getMethod(new MethodDescriptor("isBytecodeGenEnabled", ValueType.BOOLEAN));
             if (method == null) throw new IllegalStateException("Guice bytecode flag API changed");
-            ProgramEmitter.create(method, context.getHierarchy()).constant(0).returnValue();
-            System.out.println("Guice compatibility: selected reflection-only construction; interception disabled");
+            ProgramEmitter.create(method, context.getHierarchy()).constant(preparedAop ? 1 : 0).returnValue();
         });
     }
 }

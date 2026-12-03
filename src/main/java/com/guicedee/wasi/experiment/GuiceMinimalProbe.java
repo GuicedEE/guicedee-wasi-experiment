@@ -18,6 +18,20 @@ public final class GuiceMinimalProbe {
         }
         return "WASI_GUICE_MINIMAL_OK constructor";
     }
+    public static final class WithReflection {
+        public static void main(String[] args) throws ReflectiveOperationException {
+            System.out.println(verify());
+            System.out.println(ReflectionProbe.verify());
+        }
+    }
+
+    public static final class WithClassLibrary {
+        public static void main(String[] args) throws InterruptedException {
+            System.out.println(verify());
+            ConcurrencyProbe.main(args);
+        }
+    }
+
     public static void main(String[] args) throws Throwable {
         try { System.out.println(verify()); }
         catch (Throwable failure) {

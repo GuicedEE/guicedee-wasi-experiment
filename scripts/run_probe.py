@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import time
 from wasmtime_tool import ROOT, install
 from wasi_sdk_tool import install as install_sdk
@@ -20,16 +21,62 @@ PROBES = {
     "c-guice-scopes": ("GuiceScopeProbe", "WASI_GUICE_SCOPES_OK providers singleton scope cleanup failures isolation"),
     "c-guice-metadata": ("GuiceMinimalProbe", "WASI_GUICE_MINIMAL_OK constructor"),
     "c-concurrency": ("ConcurrencyProbe", "WASI_CONCURRENCY_OK queue identity-cas update-retry lock-owner cooperative-thread"),
-    "c-guice-classlib": ("GuiceMinimalProbe", "WASI_GUICE_MINIMAL_OK constructor"),
+    "c-guice-classlib": ("GuiceMinimalProbe$WithClassLibrary", "WASI_GUICE_MINIMAL_OK constructor"),
     "c-baseline": ("BaselineProbe", "WASI_BASELINE_OK sum=42 exception=caught"),
     "c-runtime": ("RuntimeProbe", "WASI_RUNTIME_OK heap-gc array-clone timer"),
     "c-reflection": ("ReflectionProbe", "WASI_REFLECTION_OK constructor annotation generic-field method"),
     "c-guice-minimal": ("GuiceMinimalProbe", "WASI_GUICE_MINIMAL_OK constructor"),
-    "c-guice-compat": ("GuiceMinimalProbe", "WASI_GUICE_MINIMAL_OK constructor"),
+    "c-guice-compat": ("GuiceMinimalProbe$WithReflection", "WASI_GUICE_MINIMAL_OK constructor"),
     "guice-minimal": ("GuiceMinimalProbe", "WASI_GUICE_MINIMAL_OK constructor"),
     "baseline": ("BaselineProbe", "WASI_BASELINE_OK sum=42 exception=caught"),
     "guice": ("GuiceProbe", "WASI_GUICE_OK constructor provider singleton scope interceptor"),
 }
+
+
+def verify_guice_inputs(classpath):
+    """Check the jars actually supplied to the host or guest compiler against the portable baseline."""
+    pins = json.loads((ROOT / "docs/portable-baseline-2.7.0-snapshot.json").read_text())
+    files = {Path(entry).resolve() for entry in classpath.split(os.pathsep)}
+    for relative, expected in pins["inputs"].items():
+        pinned = ROOT / ".cache/m2" / relative
+        # Maven may present the timestamped download under its SNAPSHOT filename.
+        alias = pinned.with_name(f"{pinned.parent.parent.name}-{pinned.parent.name}.jar")
+        selected = files.intersection({pinned, alias})
+        if len(selected) != 1 or hashlib.sha256(selected.pop().read_bytes()).hexdigest() != expected:
+            raise RuntimeError(f"Unexpected Guiced input for {relative}")
+    return pins["inputs"]
+
+
+def prepare_enhancer(step, maven):
+    """Run Guice's enhancer emitter on the build JVM, and install only its guest output."""
+    def checked(name, command):
+        code, _ = step(name, command)
+        if code:
+            raise RuntimeError(f"{name} failed")
+
+    with tempfile.TemporaryDirectory(dir=ROOT / "target", prefix="aot-") as directory:
+        tools = Path(directory)
+        guest = tools / "guest"
+        guest.mkdir()
+        cp_file = tools / "classpath.txt"
+        checked("resolve-enhancer-inputs", [*maven, "compile",
+                "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath",
+                "-DincludeScope=runtime", f"-Dmdep.outputFile={cp_file}"])
+        dependencies = cp_file.read_text().strip()
+        verify_guice_inputs(dependencies)
+        classpath = os.pathsep.join([str(ROOT / "target/classes"), dependencies])
+        checked("compile-enhancer-tool", ["javac", "-cp", classpath, "-d", tools,
+                "scripts/aot/PrepareServiceEnhancer.java"])
+        source = tools / "PreparedCalls.java"
+        checked("generate-enhancer", ["java", "-cp", str(tools) + os.pathsep + classpath,
+                "com.google.inject.internal.aop.PrepareServiceEnhancer", guest, source])
+        checked("compile-enhancer-registration", ["javac", "-cp", str(guest) + os.pathsep + classpath,
+                "-d", guest, source, "scripts/aot/PreparedServiceBuilder.java"])
+        jar = tools / "enhancer.jar"
+        checked("package-enhancer", ["jar", "--create", "--file", jar, "-C", guest, "."])
+        checked("install-enhancer", [*maven, "org.apache.maven.plugins:maven-install-plugin:3.1.4:install-file",
+                f"-Dfile={jar}", "-DgroupId=com.guicedee.experimental", "-DartifactId=wasi-service-enhancer",
+                "-Dversion=0.1.0-SNAPSHOT", "-Dpackaging=jar", "-DgeneratePom=true"])
 
 
 def run(probe):
@@ -75,10 +122,11 @@ def run(probe):
             code, _ = step("jvm-tests", [*maven, "test"])
             result["status"] = "PASS" if code == 0 else "FAIL"
         else:
-            c_backend = probe.startswith("c-")
-            injector = probe in ("c-guice-metadata", "c-guice-scopes")
-            compatibility = injector or probe in ("c-reflection", "c-guice-compat", "c-guice-classlib")
-            classlib = injector or probe in ("c-concurrency", "c-guice-classlib")
+            injector = probe in {"guice", "guice-minimal", "c-guice-minimal", "c-guice-compat",
+                                 "c-guice-classlib", "c-guice-metadata", "c-guice-scopes"}
+            c_backend = injector or probe.startswith("c-")
+            compatibility = injector or probe == "c-reflection"
+            classlib = injector or probe == "c-concurrency"
             result["compiler_backend"] = "TeaVM 0.16 C + wasi-sdk 34" if c_backend else "TeaVM 0.13 WASI"
             result["compatibility_extension"] = compatibility
             result["classlib_extension"] = classlib
@@ -116,6 +164,11 @@ def run(probe):
                 profiles.append("compiler-fix")
                 maven.append(f"-Dcompiler.fix.version={version}")
             extra = ["-Dteavm.version=0.16.0", "-Dprobe.targetType=C", f"-Dprobe.outputDirectory={directory}"] if c_backend else []
+            if probe == "guice":
+                prepare_enhancer(step, maven)
+                profiles.append("prepared-aop")
+                extra.append("-Dguicedee.wasi.preparedAop=true")
+                result["aot_interception"] = "GuiceProbe.Service.value"
             if injector:
                 extra.append("-e")
             compiler_env = None
@@ -132,6 +185,13 @@ def run(probe):
                                                         compile_log.read_text(encoding="utf-8", errors="replace"), re.M)))
                 result["missing_api_diagnostics"] = len(missing)
                 (evidence / "missing-apis.txt").write_text("\n".join(missing) + "\n", encoding="utf-8")
+            if code == 0 and injector:
+                classpath = re.search(r"Using the following classpath for TeaVM: (.+)",
+                                      compile_log.read_text(encoding="utf-8", errors="replace"))
+                if not classpath:
+                    raise RuntimeError("Missing TeaVM input classpath")
+                result["guiced_inputs"] = verify_guice_inputs(classpath[1].strip())
+                result["guiced_release"] = "2.7.0-SNAPSHOT"
             if code == 0 and c_backend:
                 sdk = install_sdk()
                 clang = sdk / "bin" / ("clang.exe" if os.name == "nt" else "clang")
@@ -151,19 +211,26 @@ def run(probe):
             if code == 0:
                 result["wasm_bytes"] = artifact.stat().st_size
                 result["wasm_sha256"] = hashlib.sha256(artifact.read_bytes()).hexdigest()
-                arguments = ["--wasi-limits"] if probe == "c-concurrency" else []
+                arguments = ["--wasi-limits"] if probe in ("c-concurrency", "c-guice-classlib") else []
                 code, log = step("execute-wasi", [runtime, "run", "-W", "exceptions=y", "-W", "timeout=30s", artifact, *arguments], timeout=60)
-                result["marker_found"] = expected in log.read_text(encoding="utf-8", errors="replace").splitlines()
+                lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
+                result["marker_found"] = expected in lines
+                checkpoints = []
                 if probe == "c-guice-scopes":
-                    lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
                     checkpoints = ["WASI_GUICE_PROVIDERS_SINGLETON_OK", "WASI_GUICE_SCOPE_LIFECYCLE_OK",
                                    "WASI_GUICE_PROVISION_FAILURES_OK", "WASI_GUICE_CLEANUP_FAILURES_OK",
                                    "WASI_GUICE_SCOPE_THREADS_OK"]
+                if probe == "c-guice-compat":
+                    checkpoints.append(PROBES["c-reflection"][1])
+                if probe == "c-guice-classlib":
+                    checkpoints.append(PROBES["c-concurrency"][1])
+                if probe in ("c-concurrency", "c-guice-classlib"):
+                    limits = "WASI_CONCURRENCY_LIMITS_OK blocking timed condition fair rejected"
+                    result["limits_marker_found"] = limits in lines
+                    checkpoints.append(limits)
+                if checkpoints:
                     result["checkpoints"] = {marker: marker in lines for marker in checkpoints}
                     result["marker_found"] = result["marker_found"] and all(result["checkpoints"].values())
-                if probe == "c-concurrency":
-                    result["limits_marker_found"] = "WASI_CONCURRENCY_LIMITS_OK blocking timed condition fair rejected" in log.read_text(encoding="utf-8", errors="replace").splitlines()
-                    result["marker_found"] = result["marker_found"] and result["limits_marker_found"]
                 result["status"] = "PASS" if code == 0 and result["marker_found"] else "FAIL"
                 result["failed_gate"] = None if result["status"] == "PASS" else "WASI execution/output"
     except Exception as error:

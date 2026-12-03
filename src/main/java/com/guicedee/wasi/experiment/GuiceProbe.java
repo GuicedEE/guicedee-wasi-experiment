@@ -34,21 +34,34 @@ public final class GuiceProbe {
     }
 
     public static String verify() {
+        var valueMethod = new com.google.inject.matcher.AbstractMatcher<java.lang.reflect.Method>() {
+            @Override public boolean matches(java.lang.reflect.Method method) { return method.getName().equals("value"); }
+        };
         RequestScope scope = new RequestScope();
         Injector injector = Guice.createInjector(new AbstractModule() {
             @Override protected void configure() {
                 bind(Dependency.class).in(Scopes.SINGLETON);
                 bind(Service.class);
                 bind(RequestObject.class).in(scope);
-                bindInterceptor(Matchers.subclassesOf(Service.class), new com.google.inject.matcher.AbstractMatcher<java.lang.reflect.Method>() {
-                    @Override public boolean matches(java.lang.reflect.Method method) { return method.getName().equals("value"); }
-                },
+                bindInterceptor(Matchers.subclassesOf(Service.class), valueMethod,
                         invocation -> "intercepted:" + invocation.proceed());
             }
         });
         require(injector.getInstance(Dependency.class) == injector.getInstance(Dependency.class), "singleton");
         Provider<Service> provider = injector.getProvider(Service.class);
-        require("intercepted:injected".equals(provider.get().value()), "constructor/provider/interceptor");
+        Service first = provider.get();
+        require("intercepted:injected".equals(first.value()), "constructor/provider/interceptor");
+        var secondInjector = Guice.createInjector(new AbstractModule() {
+            @Override protected void configure() {
+                bindInterceptor(Matchers.only(Service.class), valueMethod, invocation -> {
+                    require(invocation.getThis() instanceof Service, "intercepted receiver");
+                    require(invocation.getMethod().getName().equals("value"), "intercepted method");
+                    return "second";
+                });
+            }
+        });
+        require("second".equals(secondInjector.getInstance(Service.class).value()), "short circuit");
+        require("intercepted:injected".equals(first.value()), "per-injector callbacks");
         RequestObject previous;
         scope.enter();
         try {

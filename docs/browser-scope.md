@@ -1,6 +1,6 @@
-# Proposed browser WebAssembly scope
+# Browser WebAssembly scope
 
-Owner decision for issue #4. The initial qualification target is **Google Chrome for Testing 159.0.8154.6 on Linux x86-64** (Playwright Chromium build 1255). This is a proposed test target. A passing run in #6 establishes the first supported configuration. Additional browser versions and engines require their own recorded runs.
+The owner approved issue #4’s initial target and host boundaries on 3 December 2026. The first browser qualification target is **Google Chrome for Testing 159.0.8154.6 on Linux x86-64** (Playwright Chromium build 1255). Issue #6 requires this browser and an approved secondary browser to pass the same runnable fixture. Firefox 159.0 is the proposed secondary engine in the same Playwright tooling release.
 
 Ship a TeaVM Wasm GC module with its matching JavaScript runtime. Serve both from the fixture origin over loopback HTTP, with `application/wasm` for the module. The page loads the module and calls an exported Java method with a fixture input. Record the returned value, browser and compiler versions, module and loader hashes, and an unsuccessful load with the module withheld. The compiler pin and runnable fixture belong to #6. [TeaVM loader API](https://teavm.org/docs/wasm-gc-backend/loader.html)
 
@@ -10,7 +10,7 @@ Use the browser event loop and explicit imports for DOM, timers and network I/O.
 
 The unit of scope is the Maven subproject in the DevelopmentSuite `guicedee` profile. Paths below are relative to `GuicedEE/`. The final column names a prerequisite and the observable result required for the proposed browser subset. Every candidate still requires its own browser evidence. [Source roster at 57e3a64](https://github.com/GuicedEE/DevelopmentSuite/blob/57e3a641d600b6276b9ef68bdda7db172245b271/pom.xml#L62-L100)
 
-| Subproject | Issue | Proposed role | Fixture and acceptance boundary |
+| Subproject | Issue | Role | Fixture and acceptance boundary |
 | --- | --- | --- | --- |
 | `client` | #10 | Browser contracts | Compile actual interfaces and a registered service. Check lookup, managed startup and shutdown. |
 | `inject` | #11 | Browser subset | Supply AOT metadata. Exercise real Guice injection, providers, singleton and custom scope, including cleanup after failure. |
@@ -58,4 +58,4 @@ The unit of scope is the Maven subproject in the DevelopmentSuite `guicedee` pro
 | Parent POMs, BOMs, Maven plugins and native packagers | — | Build metadata and tooling. Record resolved runtime dependencies separately for each candidate. |
 | DevSuite services wrappers, examples, TCKs, websites and IDE tooling | — | Attribute wrappers linked by a candidate to that fixture's classpath. Examples and TCKs supply reference behavior. Documentation, site delivery and IDE integration have separate project issues. |
 
-Owner review is pending for the browser/version target, the JVM connector and inbound-server boundaries, and the build-only rows. Record any expansion with an owning issue and a fixture before treating it as a supported configuration.
+The approved initial scope keeps database, broker, SMTP, cluster and inbound-server operations on the JVM and native-image and BOM tooling at build time. Browser qualification and any expansion of support require the component’s own fixture and run evidence.

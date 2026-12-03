@@ -1,0 +1,117 @@
+{
+  "source_commit": "24db5f6c03686d53f89f05e47a44346e15c3ba71",
+  "guiced_release": "2.7.0-SNAPSHOT",
+  "root_pom_sha256": "3452906357e74d2d4df4906500b144533a1c44218d1f0056a0add2b341fe8d35",
+  "java": "Oracle JDK 25.0.5.1+4",
+  "maven": "4.0.0-rc-7",
+  "wasmtime": "50.0.1",
+  "wasi_sdk": "34",
+  "inputs": {
+    "guiced/net/services/aopalliance-core/2.7.0-SNAPSHOT/aopalliance-core-2.7.0-20261129.185613-6.jar": "da003a23cb6ad27dd6fd36ece4b104600d85a8b1777200f9e130225abbb0e48d",
+    "guiced/net/services/guice/2.7.0-SNAPSHOT/guice-2.7.0-20261129.185613-6.jar": "81e6f7640facc39d50b3c90d40499ace0bf421879c1f0ca4e0e7014e942b4db8"
+  },
+  "runs": {
+    "jvm": {
+      "status": "PASS",
+      "timestamp_utc": "2026-12-03T21:48:22.565951+00:00",
+      "manifest_sha256": "804a85ceeaee226689d5c586e816ea8dfed315bf09d6728b04f585e75e8bc382",
+      "surefire_summary": "[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0"
+    },
+    "baseline": {
+      "status": "PASS",
+      "timestamp_utc": "2026-12-03T21:48:32.508710+00:00",
+      "wasm_bytes": 329422,
+      "wasm_sha256": "edc9f0167ba8dc06dbf2ea158808952828e8792a8d7756709c76422568faca34",
+      "marker_found": true,
+      "manifest_sha256": "6af4383720a19c56cded3f1d0400cd21abea50747f0400659a7981e63178cec4"
+    },
+    "c-http": {
+      "status": "PASS",
+      "timestamp_utc": "2026-12-03T21:48:39.620094+00:00",
+      "markers": {
+        "WASI_HTTP_GET_POST_OK": true,
+        "WASI_HTTP_FAILURE_RECOVERY_OK": true,
+        "WASI_HTTP_CLEANUP_OK calls=129": true,
+        "WASI_HTTP_OK get post status transport timeout bounded-body cleanup": true
+      },
+      "http": {
+        "bytes": 669045,
+        "sha256": "83c67d8163eb685623b222a523ad0a8a5024b58d6c6f3d06afb48e335de3b502",
+        "exit_code": 0
+      },
+      "expected_failure_controls": {
+        "http-leak": {
+          "resource_exhaustion_detected": true,
+          "exit_code": 1
+        },
+        "http-owned-options": {
+          "resource_exhaustion_detected": true,
+          "exit_code": 1
+        }
+      },
+      "fixture_cleanup": "server threads joined and sockets closed",
+      "manifest_sha256": "b66841872b4e5a5d9f5a189a2a413fd8b8951c3e2aed97ca37561f62ad534b19",
+      "verified_requests": 120
+    },
+    "c-guice-metadata": {
+      "status": "PASS",
+      "timestamp_utc": "2026-12-03T21:48:54.275308+00:00",
+      "wasm_bytes": 11751699,
+      "wasm_sha256": "48a3a7d394c7a10023fde98ada70e44dc2a1b550908354b0e53b2ad0125c039a",
+      "marker_found": true,
+      "manifest_sha256": "195079eea7e698d233745d93a548bc672798853ffc0bc3596016b3584867b2f4"
+    },
+    "c-guice-scopes": {
+      "status": "PASS",
+      "timestamp_utc": "2026-12-03T21:49:29.730398+00:00",
+      "wasm_bytes": 12550727,
+      "wasm_sha256": "fc3b8d89d8cb4c48db7b4af8b90de868c1c4f1ddbde321a2914455aa03d0833d",
+      "checkpoints": {
+        "WASI_GUICE_PROVIDERS_SINGLETON_OK": true,
+        "WASI_GUICE_SCOPE_LIFECYCLE_OK": true,
+        "WASI_GUICE_PROVISION_FAILURES_OK": true,
+        "WASI_GUICE_CLEANUP_FAILURES_OK": true,
+        "WASI_GUICE_SCOPE_THREADS_OK": true
+      },
+      "marker_found": true,
+      "manifest_sha256": "2a82b46b0de7d3c3421a9c4058cfbb42750db83002e1245de97274c4fe11e1e5"
+    },
+    "c-typed-http": {
+      "status": "PASS",
+      "timestamp_utc": "2026-12-03T21:50:05.998659+00:00",
+      "markers": {
+        "WASI_JACKSON_OK dto annotation generic-list unicode null malformed recovery": true,
+        "WASI_TYPED_HTTP_INJECTION_OK named provider singleton full-generic-types": true,
+        "WASI_TYPED_HTTP_FAILURES_OK prepare encode status decode timeout size stream recovery": true,
+        "WASI_TYPED_HTTP_CLEANUP_OK calls=150": true,
+        "WASI_TYPED_HTTP_OK jackson3 real-guice get post errors cleanup": true
+      },
+      "http": {
+        "bytes": 52560238,
+        "sha256": "9dc655da219253f44222ff5a5bc1ef4486a14ad7f8a53144d38dc0f5f82d5a5e",
+        "exit_code": 0
+      },
+      "expected_failure_controls": {
+        "http-leak": {
+          "resource_exhaustion_detected": true,
+          "exit_code": 1
+        },
+        "http-owned-options": {
+          "resource_exhaustion_detected": true,
+          "exit_code": 1
+        }
+      },
+      "fixture_cleanup": "server threads joined and sockets closed",
+      "manifest_sha256": "ca88877ac29b5f4c03e0b4d9955e26346f35cb0d3367a1e4f5657f8fff287309",
+      "verified_requests": 150
+    },
+    "c-inbound-json": {
+      "status": "PASS",
+      "wasm_bytes": 12574041,
+      "wasm_sha256": "3633af1ea8597d5d8254255a3e3025d163d015e3aa91e2a38e35920a4c1f2f32",
+      "manifest_sha256": "875edbc33f6a593778a73b9e516c94ce1a0ccfee8964bc569527f907ac38b998",
+      "wire_sha256": "54e2dec15de9b406ff0e4afb7c0f9d9abe0c1aac5a69a1ff1d6b1096c75ed473",
+      "wire_checks": 18
+    }
+  }
+}

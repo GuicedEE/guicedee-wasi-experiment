@@ -1,6 +1,6 @@
-# Portable baseline at 450446b
+# Portable baseline for Guiced 2.7.0-SNAPSHOT
 
-On 3 December 2026, a fresh Linux x86-64 worktree built the portable controls from [450446b67780bc944842ebb0a15e75fbfd5ff5d9](https://github.com/GuicedEE/guicedee-wasi-experiment/commit/450446b67780bc944842ebb0a15e75fbfd5ff5d9). The Guice probes use the published `com.guicedee.modules.services:guice:2.5.1`. The JVM, standalone command and WASI HTTP component runs below identify what executed in each host. Browser qualification begins with a page that loads the candidate Wasm and exercises an export in that browser.
+All seven portable controls passed on Linux x86-64 on 3 December 2026. The clean build used the published `guiced.net.services:guice` and `aopalliance-core` artifacts at `2.7.0-20261129.185613-6`. The source revision, resolved JAR hashes, individual probe manifests, Wasm hashes and wire observations are in the [2.7.0-SNAPSHOT run record](portable-baseline-2.7.0-snapshot.json).
 
 ## Reproduce the standalone run
 
@@ -8,7 +8,7 @@ Use Bash on Linux x86-64 with Oracle JDK 25.0.5.1+4, Python 3.15.2 and a fresh d
 
 ```bash
 set -eu
-revision=450446b67780bc944842ebb0a15e75fbfd5ff5d9
+revision=24db5f6c03686d53f89f05e47a44346e15c3ba71
 run_dir=$(mktemp -d)
 git archive "$revision" | tar -xf - -C "$run_dir"
 cd "$run_dir"
@@ -19,7 +19,7 @@ for probe in jvm baseline c-http c-guice-metadata c-guice-scopes c-typed-http c-
 done
 ```
 
-Maven started with an empty worktree-local dependency cache. The local run reused copies of the pinned Linux release archives, WIT archive and command adapter in `.tools`. The runners verified their checksums and extracted the tools. From an empty directory the same runners download the pins. The HTTP fixtures use loopback. Results, runtime logs and request observations are under `target/evidence/<probe>/`. The [run manifest](portable-baseline-2026-12-03.json) records gate results, Wasm identities, tool and dependency hashes, and the CI comparisons.
+Maven started with an empty worktree-local dependency cache. The local run reused copies of the pinned Linux release archives, WIT archive and command adapter in `.tools`. The runners verified their checksums and extracted the tools. From an empty directory the same runners download the pins. The HTTP fixtures use loopback. Results, runtime logs and request observations are under `target/evidence/<probe>/`. The [current manifest](portable-baseline-2.7.0-snapshot.json) records the outcome for each probe.
 
 ## Results from the fresh worktree
 
@@ -33,7 +33,9 @@ Maven started with an empty worktree-local dependency cache. The local run reuse
 | `c-typed-http` | Wasmtime outbound HTTP component | The loopback server verified 150 requests. Both intentional resource leaks exhausted their limits, as they also did for raw HTTP. |
 | `c-inbound-json` | Wasmtime inbound HTTP reactor | All 18 wire checks passed, including a successful dispatch after rejected inputs. |
 
-## Published controls
+## Historical controls at 450446b
+
+The [archived manifest](portable-baseline-2026-12-03.json) records the earlier 2.5.1 experiment and its contemporary CI comparison.
 
 The unmodified Guice probes and the patched Guice probes exercise different compiler paths. The [CI run at the same source revision](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/44818891217) ran all eleven jobs in its legacy matrix. Its six passing jobs were `jvm`, `baseline`, `c-baseline`, `c-runtime`, `c-reflection` and `c-concurrency`.
 

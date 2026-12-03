@@ -17,6 +17,12 @@
   </repositories>
   <dependencies>
     <dependency>
+      <groupId>guiced.net.representations</groupId><artifactId>json-representation</artifactId><version>2.7.0-20261129.185613-5</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency><groupId>com.google.code.gson</groupId><artifactId>gson</artifactId><version>2.14.0</version></dependency>
+    <dependency><groupId>tools.jackson.core</groupId><artifactId>jackson-databind</artifactId><version>3.3.0</version></dependency>
+    <dependency>
       <groupId>guiced.net</groupId><artifactId>cdi</artifactId><version>2.7.0-20261129.185613-3</version>
       <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
     </dependency>

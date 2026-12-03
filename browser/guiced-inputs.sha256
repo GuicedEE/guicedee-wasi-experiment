@@ -7,3 +7,4 @@ b255727967f10b8f0de144b66e34acd7a329964a27ced74c9640f57987701e8c  guiced/net/con
 df1ca3c098aa3568133eddfd06e1acd61cdf2dce6d94cb996fed769b4295aa08  guiced/net/services/config-core/2.7.0-SNAPSHOT/config-core-2.7.0-SNAPSHOT.jar
 8dec4367feec900f9155dec8b4b0a7ece56c7a062b7248e7db31646a458f2436  guiced/net/runtime-autoconfigure/2.7.0-SNAPSHOT/runtime-autoconfigure-2.7.0-SNAPSHOT.jar
 3a0a93ea53b02812b567dc046b8f23c4efb14ae9e3799821c8de32767c9cb0fa  guiced/net/cdi/2.7.0-SNAPSHOT/cdi-2.7.0-SNAPSHOT.jar
+e98e9fc1fd7fb7e75c927f5bdc0cfeea902ad3578c6d0481534128bbf16cb815  guiced/net/representations/json-representation/2.7.0-SNAPSHOT/json-representation-2.7.0-SNAPSHOT.jar

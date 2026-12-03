@@ -61,6 +61,9 @@ public final class BrowserFixture {
     public static String cdiLifecycle() throws ReflectiveOperationException { return PageBean.check(); }
 
     @JSExport
+    public static String jsonRoundTrip(String json, boolean list) { return PageJsonCodec.roundTrip(json, list); }
+
+    @JSExport
     public static int twice(int value) {
         return Math.multiplyExact(value, 2);
     }

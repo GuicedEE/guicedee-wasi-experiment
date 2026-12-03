@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "wasm": "919af634c0a52a4982521e7e7db87b16704e261d7a54d4d83bc93ee8eff90a53",
-  "scopes": "119cee64f58f2bd700cef5555b20fbd62bdb06a7ccf84587c877291a90a565e3",
+  "wasm": "9d10d877f5f5a335a1dc35c772b4b3b96e40eae5930af7d0ef29c7486e546be5",
+  "scopes": "92ae5467afcb693ba5eba72cc384b9256ba753c3249825fbc6e86ab81cb7e755",
   "loader": "4fa1e0e0d686cc6e0a0d111e606cb876f7168bd695d9e3d639e7d5684453089b",
   "browsers": [
     {
@@ -175,6 +175,15 @@
           "baud": 9600,
           "invalidBaud": -1,
           "serialAvailable": true,
+          "json": {
+            "single": "{\"name\":\"tea \\\"leaf\\\" Ω\",\"enabled\":true}",
+            "list": "[{\"name\":\"tea \\\"leaf\\\" Ω\",\"enabled\":true},{\"name\":\"line\\nbreak\",\"enabled\":false}]",
+            "malformed": "invalid JSON",
+            "wrongType": "invalid JSON",
+            "invalidMember": "invalid JSON",
+            "recovered": "{\"name\":\"tea \\\"leaf\\\" Ω\",\"enabled\":true}",
+            "empty": "[]"
+          },
           "grantedPorts": 0,
           "restrictedEnumeration": -4,
           "chooserWithoutActivation": "SecurityError",
@@ -370,6 +379,15 @@
           "baud": 9600,
           "invalidBaud": -1,
           "serialAvailable": true,
+          "json": {
+            "single": "{\"name\":\"tea \\\"leaf\\\" Ω\",\"enabled\":true}",
+            "list": "[{\"name\":\"tea \\\"leaf\\\" Ω\",\"enabled\":true},{\"name\":\"line\\nbreak\",\"enabled\":false}]",
+            "malformed": "invalid JSON",
+            "wrongType": "invalid JSON",
+            "invalidMember": "invalid JSON",
+            "recovered": "{\"name\":\"tea \\\"leaf\\\" Ω\",\"enabled\":true}",
+            "empty": "[]"
+          },
           "grantedPorts": 0,
           "restrictedEnumeration": 0,
           "chooserWithoutActivation": "SecurityError",

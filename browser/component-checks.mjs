@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 
 export async function checkComponents(page) {
   const result = await page.evaluate(async () => {
@@ -38,6 +39,18 @@ export async function checkComponents(page) {
   assert.deepEqual(result.events, ['callback-13', 'timer-42']);
   assert.equal(result.baud, 9600);
   assert.equal(result.invalidBaud, -1);
+  const reference = JSON.parse(await readFile(new URL('./target/json-reference.json', import.meta.url), 'utf8'));
+  const json = await page.evaluate(({ single, list }) => {
+    const roundTrip = window.probe.exports.jsonRoundTrip;
+    return {
+      single: roundTrip(single, false), list: roundTrip(list, true),
+      malformed: roundTrip('[{', true), wrongType: roundTrip('{}', true),
+      invalidMember: roundTrip('[{"name":"sample","enabled":"unknown"}]', true),
+      recovered: roundTrip(single, false), empty: roundTrip('[]', true),
+    };
+  }, reference);
+  assert.deepEqual(json, { single: reference.single, list: reference.list, malformed: 'invalid JSON',
+    wrongType: 'invalid JSON', invalidMember: 'invalid JSON', recovered: reference.single, empty: '[]' });
   const allowed = await page.evaluate(() => host.request(7, 0));
   assert.equal(allowed, result.serialAvailable ? 0 : -1);
   const deniedPage = await page.context().newPage();
@@ -64,6 +77,6 @@ export async function checkComponents(page) {
       return grantedPorts(undefined);
     });
     assert.equal(unavailable, -1);
-    return { ...result, grantedPorts: allowed, restrictedEnumeration: denied, chooserWithoutActivation: noGesture, unavailable };
+    return { ...result, json, grantedPorts: allowed, restrictedEnumeration: denied, chooserWithoutActivation: noGesture, unavailable };
   } finally { await deniedPage.close(); }
 }

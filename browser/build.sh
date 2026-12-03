@@ -3,6 +3,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 maven=(./mvnw -B -ntp -s .mvn/experiment-settings.xml -Dmaven.repo.local="$PWD/.cache/m2")
 "${maven[@]}" -f browser/pom.xml clean process-classes
+"${maven[@]}" -f browser/pom.xml org.codehaus.mojo:exec-maven-plugin:3.6.3:java \
+  -Dexec.mainClass=com.guicedee.wasi.browser.JvmJsonReference -Dexec.args="$PWD/browser/target/json-reference.json"
 for module in classlib compatibility metadata; do
   "${maven[@]}" -f "$module/pom.xml" -DskipTests install
 done

@@ -1,5 +1,7 @@
 # Browser WebAssembly scope
 
+The [frozen candidate matrix](browser-candidate-2.7.0-snapshot.md) records the final outcomes against this scope.
+
 Every project deliverable targets **Guiced 2.7.0-SNAPSHOT**. Resolve timestamped Guiced artifacts or pin the exact 2.7.0-SNAPSHOT source revision for each fixture. Website and IDE support statements follow the frozen candidate for this same line.
 
 The owner approved issue #4’s initial target and host boundaries on 3 December 2026. The first browser qualification target is **Google Chrome for Testing 159.0.8154.6 on Linux x86-64** (Playwright Chromium build 1255). Issue #6 requires this browser and an approved secondary browser to pass the same runnable fixture. The owner approved **Firefox 159.0 on Linux x86-64** (Playwright build 1572) as the secondary browser. Both engines passed the valid, missing and invalid module cases. [Browser qualification run](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47203062672)

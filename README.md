@@ -1,7 +1,6 @@
 # GuicedEE WASI experiment
 
-Private, isolated feasibility tests for **Java 25 and actual Guice on standalone WASI**.
-This is not a production runtime or a claim that GuicedEE services already run on WebAssembly.
+Java 25 fixtures for Guiced browser WebAssembly and standalone WASI. The [Guiced 2.7.0-SNAPSHOT support matrix](docs/browser-candidate-2.7.0-snapshot.md) lists the qualified browser and JVM components, exact bundle hashes, hosted traces and reproduction commands.
 
 **Current result.** The TeaVM 0.16 C → wasi-sdk route runs the real Guice
 constructor and scope probes in Wasmtime. Two separate WASI HTTP components

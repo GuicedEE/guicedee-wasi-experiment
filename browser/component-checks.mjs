@@ -19,6 +19,11 @@ export async function checkComponents(page) {
     configuration.push(readConfig());
     delete dataset.configValue;
     configuration.push(readConfig());
+    const coroutine = [api.startCoroutine()];
+    await new Promise(resolve => queueMicrotask(() => { coroutine.push(api.finishCoroutine(false)); resolve(); }));
+    coroutine.push(api.startCoroutine());
+    await new Promise(resolve => setTimeout(() => { coroutine.push(api.finishCoroutine(true)); resolve(); }, 0));
+    coroutine.push(api.finishCoroutine(false));
     const delay = api.timerDelay();
     if (delay !== 5) throw new Error('Guiced event timeout mismatch: ' + delay);
     const events = [];
@@ -30,9 +35,10 @@ export async function checkComponents(page) {
     }, delay));
     queueMicrotask(() => events.push('callback-' + api.timerCallback(13)));
     await fired;
-    return { events, delay, configuration, cdi: api.cdiLifecycle(), lifecycle: api.clientLifecycle(), baud: api.serialBaudRate('9600'),
+    return { events, delay, configuration, coroutine, cdi: api.cdiLifecycle(), lifecycle: api.clientLifecycle(), baud: api.serialBaudRate('9600'),
       invalidBaud: api.serialBaudRate('42'), serialAvailable: 'serial' in navigator };
   });
+  assert.deepEqual(result.coroutine, ['suspended', 'resumed:42,cleanup,complete', 'suspended', 'cancelled,cleanup,failed', 'idle']);
   assert.equal(result.cdi, "created,started,reused,destroyed,released");
   assert.deepEqual(result.configuration, [2, '/health/ready', 4, '/health/live', 2, 'unsupported route', -1, 2]);
   assert.equal(result.lifecycle, 'client lifecycle ok');

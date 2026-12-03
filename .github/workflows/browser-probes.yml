@@ -27,6 +27,13 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '24.22.1'
+      - name: Download the pinned Maven wrapper distribution
+        run: |
+          for delay in 0 5 15; do
+            sleep "$delay"
+            if ./mvnw --version; then exit 0; fi
+          done
+          exit 1
       - name: Compile Java and copy the Wasm GC runtime
         run: ./browser/build.sh
       - name: Install pinned browsers

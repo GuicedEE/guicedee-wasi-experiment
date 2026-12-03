@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "wasm": "9d10d877f5f5a335a1dc35c772b4b3b96e40eae5930af7d0ef29c7486e546be5",
-  "scopes": "92ae5467afcb693ba5eba72cc384b9256ba753c3249825fbc6e86ab81cb7e755",
+  "wasm": "3d5a0546d48d474d896c70a38f1dd7106373594d9c457a906e43814ceb846877",
+  "scopes": "6d747fe6f24d7e839f85a58bd41a947682177ff3d5853ad12f98dc1037334fbd",
   "loader": "4fa1e0e0d686cc6e0a0d111e606cb876f7168bd695d9e3d639e7d5684453089b",
   "browsers": [
     {
@@ -169,6 +169,13 @@
             "unsupported route",
             -1,
             2
+          ],
+          "coroutine": [
+            "suspended",
+            "resumed:42,cleanup,complete",
+            "suspended",
+            "cancelled,cleanup,failed",
+            "idle"
           ],
           "cdi": "created,started,reused,destroyed,released",
           "lifecycle": "client lifecycle ok",
@@ -373,6 +380,13 @@
             "unsupported route",
             -1,
             2
+          ],
+          "coroutine": [
+            "suspended",
+            "resumed:42,cleanup,complete",
+            "suspended",
+            "cancelled,cleanup,failed",
+            "idle"
           ],
           "cdi": "created,started,reused,destroyed,released",
           "lifecycle": "client lifecycle ok",

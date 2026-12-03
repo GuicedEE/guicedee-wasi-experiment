@@ -64,6 +64,12 @@ public final class BrowserFixture {
     public static String jsonRoundTrip(String json, boolean list) { return PageJsonCodec.roundTrip(json, list); }
 
     @JSExport
+    public static String startCoroutine() { return PageCoroutine.start(); }
+
+    @JSExport
+    public static String finishCoroutine(boolean cancel) { return PageCoroutine.finish(cancel); }
+
+    @JSExport
     public static int twice(int value) {
         return Math.multiplyExact(value, 2);
     }

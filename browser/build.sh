@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 maven=(./mvnw -B -ntp -s .mvn/experiment-settings.xml -Dmaven.repo.local="$PWD/.cache/m2")
+./browser/render/build.sh
 "${maven[@]}" -f browser/contracts/pom.xml clean install
 "${maven[@]}" -f browser/backend/pom.xml clean compile org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath \
   -Dmdep.outputFile=target/classpath.txt

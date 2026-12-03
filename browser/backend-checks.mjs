@@ -1,3 +1,4 @@
+import { checkRendering } from './render-checks.mjs';
 import { checkServices } from './service-checks.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -72,6 +73,7 @@ export async function checkBackend(context, origin, otherOrigin) {
       workbook: [200, 'Guiced/27', 422], badMedia: 415, malformed: 'invalid JSON', missing: [404, 'client error'], cancelled: true });
     assert(receipts.some(([path, status]) => path === '/fixture.wasm' && status === 200));
     const services = await checkServices(page);
+    const rendering = await checkRendering(page, origin);
     await page.goto(origin + '/swagger/index.html');
     await page.locator('.info .title').filter({ hasText: 'Guiced browser fixture' }).waitFor();
     await page.locator('.opblock-summary').filter({ hasText: '/health/ready' }).click();
@@ -93,6 +95,6 @@ export async function checkBackend(context, origin, otherOrigin) {
       try { await fetch(url, { credentials: 'omit' }); return false; } catch (error) { return error.name === 'TypeError'; }
     }, origin + '/discovery/inventory');
     assert(denied);
-    return { ...results, services, discovery: { ...discovery, otherOriginDenied: denied }, swagger: { document: '/openapi.json', request: '/health/ready', status: 200 }, receipts };
+    return { ...results, services, rendering, discovery: { ...discovery, otherOriginDenied: denied }, swagger: { document: '/openapi.json', request: '/health/ready', status: 200 }, receipts };
   } finally { await page.close(); }
 }

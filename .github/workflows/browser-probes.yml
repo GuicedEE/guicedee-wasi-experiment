@@ -51,8 +51,9 @@ jobs:
             ../mvnw --version
             node --version
             npx --no-install playwright --version
-            sha256sum pom.xml package-lock.json target/bundle/*.wasm target/bundle/*.js
-          } > target/evidence/build.txt
+            sha256sum ../pom.xml pom.xml contracts/pom.xml backend/pom.xml render/pom.xml package-lock.json render/package-lock.json
+            sha256sum target/bundle/*.wasm target/bundle/*.js render/target/render.wasm render/target/generated/component.ts
+          } | tee target/evidence/build.txt
       - name: Exercise the browser fixtures
         working-directory: browser
         run: npm test
@@ -64,4 +65,9 @@ jobs:
           path: |
             browser/target/bundle/
             browser/target/evidence/
+            browser/render/target/render.wasm
+            browser/render/target/jvm.txt
+            browser/render/target/wasi.txt
+            browser/render/target/generated/
+            browser/render/target/angular/browser/
           if-no-files-found: warn

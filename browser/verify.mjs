@@ -49,6 +49,7 @@ try {
     const record = { engine: engine.name(), version: browser.version(), cases: [] };
     result.browsers.push(record);
     try {
+      assert.equal(record.version, engine === chromium ? '159.0.8154.6' : '159.0');
       const context = await browser.newContext();
       await context.tracing.start({ screenshots: true, snapshots: true });
       try {

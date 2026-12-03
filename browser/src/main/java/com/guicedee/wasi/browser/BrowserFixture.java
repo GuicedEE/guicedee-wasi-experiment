@@ -107,6 +107,10 @@ public final class BrowserFixture {
     @JSExport public static String visibleService(String name, String override) { return ServiceContracts.visibleService(name, override); }
     @JSExport public static String socketError(int code) { return ServiceContracts.socketError(code); }
 
+    @JSExport public static String renderBadge(String label, boolean bootstrap5) {
+        return com.guicedee.wasi.render.BadgeRenderer.fragment(label, bootstrap5);
+    }
+
     @JSExport
     public static int twice(int value) {
         return Math.multiplyExact(value, 2);

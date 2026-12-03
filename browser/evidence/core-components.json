@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "wasm": "adec290d17cdc99da4cfabdd1371b396240325292a567066bc65abd6724eaaca",
-  "scopes": "ff62f1a82fb693b43e9351ebde9ca9da6b7298967b4cd7fdffeb24ae6f43bb8a",
+  "wasm": "780a98ce8f68324e0f295961ff9456084a036730526c1792bc5953f0f20b6ccf",
+  "scopes": "a1a3b6dddf2d64724423e78fae7693898aaecc3e61f4d4f30f974102ac98e4fa",
   "loader": "4fa1e0e0d686cc6e0a0d111e606cb876f7168bd695d9e3d639e7d5684453089b",
   "browsers": [
     {
@@ -347,6 +347,29 @@
             ""
           ]
         },
+        "rendering": {
+          "outputsCompared": 5,
+          "outputSha256": "91a049c9787bd5ed35403afa26057832e7e89756bb666f340f5b931487d4cdb7",
+          "wasiModule": "4da05fab17a894e45361d572d19adb4c9d3041d5772e57b1122664bb42ff59c7",
+          "legacy": {
+            "text": "Item",
+            "color": "rgba(0, 0, 0, 0)",
+            "radius": 6,
+            "opens": false
+          },
+          "bootstrap5": {
+            "text": "Tea & <leaf>",
+            "color": "rgb(13, 110, 253)",
+            "radius": 800,
+            "opensAndCloses": true
+          },
+          "angularSource": "82418f95770dc12ae4982cb1646df985ae2a8955e58dfb93914d4109ea9a1b1e",
+          "values": [
+            "1",
+            "2",
+            "4"
+          ]
+        },
         "discovery": {
           "entry": {
             "path": "/catalog/inventory"
@@ -496,6 +519,30 @@
           ],
           [
             "/fixture/observation-count",
+            200
+          ],
+          [
+            "/bootstrap.css",
+            200
+          ],
+          [
+            "/bootstrap.js",
+            200
+          ],
+          [
+            "/angular/",
+            200
+          ],
+          [
+            "/fixture.wasm-runtime.js",
+            200
+          ],
+          [
+            "/angular/main.js",
+            200
+          ],
+          [
+            "/fixture.wasm",
             200
           ],
           [
@@ -921,6 +968,29 @@
             ""
           ]
         },
+        "rendering": {
+          "outputsCompared": 5,
+          "outputSha256": "91a049c9787bd5ed35403afa26057832e7e89756bb666f340f5b931487d4cdb7",
+          "wasiModule": "4da05fab17a894e45361d572d19adb4c9d3041d5772e57b1122664bb42ff59c7",
+          "legacy": {
+            "text": "Item",
+            "color": "rgba(0, 0, 0, 0)",
+            "radius": 6,
+            "opens": false
+          },
+          "bootstrap5": {
+            "text": "Tea & <leaf>",
+            "color": "rgb(13, 110, 253)",
+            "radius": 800,
+            "opensAndCloses": true
+          },
+          "angularSource": "82418f95770dc12ae4982cb1646df985ae2a8955e58dfb93914d4109ea9a1b1e",
+          "values": [
+            "1",
+            "2",
+            "4"
+          ]
+        },
         "discovery": {
           "entry": {
             "path": "/catalog/inventory"
@@ -1073,6 +1143,30 @@
             200
           ],
           [
+            "/bootstrap.css",
+            200
+          ],
+          [
+            "/bootstrap.js",
+            200
+          ],
+          [
+            "/angular/",
+            200
+          ],
+          [
+            "/fixture.wasm-runtime.js",
+            200
+          ],
+          [
+            "/angular/main.js",
+            200
+          ],
+          [
+            "/fixture.wasm",
+            200
+          ],
+          [
             "/swagger/index.html",
             200
           ],
@@ -1085,15 +1179,15 @@
             200
           ],
           [
-            "/swagger/swagger-initializer.js",
-            200
-          ],
-          [
             "/swagger/swagger-ui-bundle.js",
             200
           ],
           [
             "/swagger/swagger-ui-standalone-preset.js",
+            200
+          ],
+          [
+            "/swagger/swagger-initializer.js",
             200
           ],
           [

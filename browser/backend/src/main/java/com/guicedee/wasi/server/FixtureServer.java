@@ -18,11 +18,13 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 /** Loopback-only JVM routes for the browser client and server boundary tests. */
 public final class FixtureServer implements VertxRouterConfigurator<FixtureServer>, ItemResource {
+    private final java.nio.file.Path browser;
     private final Vertx vertx;
     private final java.nio.file.Path fixture;
     private final java.nio.file.Path bundle;
 
     private FixtureServer(Vertx vertx, java.nio.file.Path browser) {
+        this.browser = browser;
         this.vertx = vertx;
         fixture = browser.resolve("fixture");
         bundle = browser.resolve("target/bundle");
@@ -45,6 +47,11 @@ public final class FixtureServer implements VertxRouterConfigurator<FixtureServe
         router.get("/invalid-json").handler(ctx -> ctx.response().end("{"));
         router.get("/slow-item").handler(ctx -> { /* caller cancels the outstanding request */ });
         router.get("/readiness.js").handler(ctx -> send(ctx, bundle.resolve("readiness.js"), "application/javascript"));
+        var angularFiles = browser.resolve("render/target/angular/browser");
+        router.get("/angular/*").handler(io.vertx.ext.web.handler.StaticHandler.create(
+                io.vertx.ext.web.handler.FileSystemAccess.ROOT, angularFiles.toString()).setCachingEnabled(false));
+        router.get("/bootstrap.css").handler(ctx -> send(ctx, browser.resolve("render/node_modules/bootstrap/dist/css/bootstrap.min.css"), "text/css"));
+        router.get("/bootstrap.js").handler(ctx -> send(ctx, browser.resolve("render/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"), "application/javascript"));
         new ServiceRoutes().register(router, vertx);
         DiscoveryRoutes.register(vertx, router);
         return router;

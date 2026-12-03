@@ -19,6 +19,7 @@ const html = await readFile(local('./fixture/index.html'));
 const files = new Map([
   ['/', ['text/html', html]],
   ['/host.js', ['application/javascript', await readFile(local('./fixture/host.js'))]],
+  ['/bounded-fetch.js', ['application/javascript', await readFile(local('./fixture/bounded-fetch.js'))]],
   ['/serial.js', ['application/javascript', await readFile(local('./fixture/serial.js'))]],
   ['/serial-denied', ['text/html', html]],
   ['/worker.js', ['application/javascript', await readFile(local('./fixture/worker.js'))]],

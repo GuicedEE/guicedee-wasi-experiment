@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "wasm": "3d5a0546d48d474d896c70a38f1dd7106373594d9c457a906e43814ceb846877",
-  "scopes": "6d747fe6f24d7e839f85a58bd41a947682177ff3d5853ad12f98dc1037334fbd",
+  "wasm": "11d8cd0167cf3a4f6215af1bd1f2060b56b0d1e20e919602da9c2c03e9e03a10",
+  "scopes": "8917a11628a11683456b36f425178c918374f99ea063c0319bb8b35b7ab458c5",
   "loader": "4fa1e0e0d686cc6e0a0d111e606cb876f7168bd695d9e3d639e7d5684453089b",
   "browsers": [
     {
@@ -147,6 +147,28 @@
         "worker": 14,
         "unsupported": -1,
         "stale": -1,
+        "resilience": [
+          {
+            "state": "recovered",
+            "attempt": 2
+          },
+          {
+            "state": "HTTP 503",
+            "attempt": 3
+          },
+          {
+            "state": "HTTP 400",
+            "attempt": 1
+          },
+          {
+            "state": "timeout",
+            "attempt": 1
+          },
+          {
+            "state": "cancelled",
+            "attempt": 1
+          }
+        ],
         "checkpoints": [
           "BROWSER_GUICE_PROVIDERS_SINGLETON_OK",
           "BROWSER_GUICE_SCOPE_LIFECYCLE_OK",
@@ -160,6 +182,14 @@
             "timer-42"
           ],
           "delay": 5,
+          "xml": [
+            "<item>tea &amp; Ω</item>",
+            "invalid XML",
+            "invalid XML",
+            "invalid XML",
+            "invalid XML",
+            "<item>again</item>"
+          ],
           "configuration": [
             2,
             "/health/ready",
@@ -203,6 +233,38 @@
         "cancelled": -3,
         "active": 0,
         "wire": [
+          {
+            "path": "/ft-recover",
+            "credentials": false
+          },
+          {
+            "path": "/ft-recover",
+            "credentials": false
+          },
+          {
+            "path": "/ft-exhaust",
+            "credentials": false
+          },
+          {
+            "path": "/ft-exhaust",
+            "credentials": false
+          },
+          {
+            "path": "/ft-exhaust",
+            "credentials": false
+          },
+          {
+            "path": "/ft-400",
+            "credentials": false
+          },
+          {
+            "path": "/ft-timeout",
+            "credentials": false
+          },
+          {
+            "path": "/ft-cancel",
+            "credentials": false
+          },
           {
             "path": "/allowed",
             "credentials": false
@@ -358,6 +420,28 @@
         "worker": 14,
         "unsupported": -1,
         "stale": -1,
+        "resilience": [
+          {
+            "state": "recovered",
+            "attempt": 2
+          },
+          {
+            "state": "HTTP 503",
+            "attempt": 3
+          },
+          {
+            "state": "HTTP 400",
+            "attempt": 1
+          },
+          {
+            "state": "timeout",
+            "attempt": 1
+          },
+          {
+            "state": "cancelled",
+            "attempt": 1
+          }
+        ],
         "checkpoints": [
           "BROWSER_GUICE_PROVIDERS_SINGLETON_OK",
           "BROWSER_GUICE_SCOPE_LIFECYCLE_OK",
@@ -371,6 +455,14 @@
             "timer-42"
           ],
           "delay": 5,
+          "xml": [
+            "<item>tea &amp; Ω</item>",
+            "invalid XML",
+            "invalid XML",
+            "invalid XML",
+            "invalid XML",
+            "<item>again</item>"
+          ],
           "configuration": [
             2,
             "/health/ready",
@@ -414,6 +506,38 @@
         "cancelled": -3,
         "active": 0,
         "wire": [
+          {
+            "path": "/ft-recover",
+            "credentials": false
+          },
+          {
+            "path": "/ft-recover",
+            "credentials": false
+          },
+          {
+            "path": "/ft-exhaust",
+            "credentials": false
+          },
+          {
+            "path": "/ft-exhaust",
+            "credentials": false
+          },
+          {
+            "path": "/ft-exhaust",
+            "credentials": false
+          },
+          {
+            "path": "/ft-400",
+            "credentials": false
+          },
+          {
+            "path": "/ft-timeout",
+            "credentials": false
+          },
+          {
+            "path": "/ft-cancel",
+            "credentials": false
+          },
           {
             "path": "/allowed",
             "credentials": false

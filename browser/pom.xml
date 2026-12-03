@@ -16,6 +16,14 @@
     </repository>
   </repositories>
   <dependencies>
+    <dependency>
+      <groupId>guiced.net.representations</groupId><artifactId>xml-representation</artifactId><version>2.7.0-20261129.185613-4</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>guiced.net</groupId><artifactId>fault-tolerance</artifactId><version>2.7.0-20261129.185613-4</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
+    </dependency>
     <dependency><groupId>io.netty</groupId><artifactId>netty-common</artifactId><version>4.2.20.Final</version></dependency>
     <dependency>
       <groupId>guiced.net</groupId><artifactId>kotlin</artifactId><version>2.7.0-20261129.185613-3</version>

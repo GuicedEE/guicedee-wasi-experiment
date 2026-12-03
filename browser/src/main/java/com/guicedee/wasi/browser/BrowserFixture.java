@@ -2,6 +2,7 @@ package com.guicedee.wasi.browser;
 
 import org.teavm.jso.JSExport;
 
+@com.guicedee.faulttolerance.FaultToleranceOptions(retryMaxRetries = 2, timeoutValue = 1000)
 public final class BrowserFixture {
     private BrowserFixture() {
     }
@@ -68,6 +69,20 @@ public final class BrowserFixture {
 
     @JSExport
     public static String finishCoroutine(boolean cancel) { return PageCoroutine.finish(cancel); }
+
+    @JSExport
+    public static String xmlRoundTrip(String xml) { return PageXml.roundTrip(xml); }
+
+    @JSExport
+    public static int fetchDeadline() {
+        return (int) BrowserFixture.class.getAnnotation(com.guicedee.faulttolerance.FaultToleranceOptions.class).timeoutValue();
+    }
+
+    @JSExport
+    public static boolean retryStatus(int status, int attempts) {
+        var options = BrowserFixture.class.getAnnotation(com.guicedee.faulttolerance.FaultToleranceOptions.class);
+        return options.enabled() && status == 503 && attempts <= options.retryMaxRetries();
+    }
 
     @JSExport
     public static int twice(int value) {

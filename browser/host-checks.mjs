@@ -10,7 +10,13 @@ export async function startHostFixture(server, pageOrigin) {
     hits.push({ path: req.url, origin: req.headers.origin,
       credentials: Boolean(req.headers.cookie || req.headers.authorization) });
     if (req.url !== '/denied') res.setHeader('Access-Control-Allow-Origin', pageOrigin);
-    if (req.url === '/slow') return;
+    if (req.url === '/slow' || req.url === '/ft-timeout' || req.url === '/ft-cancel') return;
+    if (req.url.startsWith('/ft-')) {
+      const count = hits.filter(hit => hit.path === req.url).length;
+      res.statusCode = req.url === '/ft-400' ? 400 : req.url === '/ft-recover' && count === 2 ? 200 : 503;
+      res.end('recovered');
+      return;
+    }
     res.end('37');
   });
   api.listen(0, '127.0.0.1');
@@ -41,6 +47,25 @@ export async function startHostFixture(server, pageOrigin) {
           'BROWSER_GUICE_PROVISION_FAILURES_OK', 'BROWSER_GUICE_CLEANUP_RECOVERY_OK',
         ]);
         const components = await checkComponents(page);
+        const pendingCancel = page.waitForRequest(apiOrigin + '/ft-cancel');
+        const running = page.evaluate(async origin => {
+          const { boundedFetch } = await import('/bounded-fetch.js');
+          const controller = new AbortController();
+          window.cancelFixture = () => controller.abort();
+          const invoke = route => boundedFetch(origin + route, probe.exports, controller.signal);
+          const results = [];
+          for (const path of ['/ft-recover', '/ft-exhaust', '/ft-400', '/ft-timeout', '/ft-cancel']) results.push(await invoke(path));
+          return results;
+        }, apiOrigin);
+        await pendingCancel;
+        await page.evaluate(() => window.cancelFixture());
+        const resilience = await running;
+        assert.deepEqual(resilience, [
+          { state: 'recovered', attempt: 2 }, { state: 'HTTP 503', attempt: 3 }, { state: 'HTTP 400', attempt: 1 },
+          { state: 'timeout', attempt: 1 }, { state: 'cancelled', attempt: 1 },
+        ]);
+        assert.deepEqual(['/ft-recover', '/ft-exhaust', '/ft-400', '/ft-timeout', '/ft-cancel']
+          .map(path => hits.filter(hit => hit.path === path).length), [2, 3, 1, 1, 1]);
         const metadata = await page.evaluate(() => ({
           registered: probe.exports.checkMetadata('com.guicedee.wasi.browser.MetadataFixture$Endpoint'),
           missing: probe.exports.checkMetadata('com.guicedee.missing.Type'),
@@ -63,7 +88,7 @@ export async function startHostFixture(server, pageOrigin) {
         assert(hits.some(h => h.path === '/allowed'));
         assert(hits.some(h => h.path === '/denied'));
         assert(hits.every(h => !h.credentials && h.origin === pageOrigin));
-        return { ...checks, checkpoints, scopesInstantiated, components, metadata, cancelled: -3, active: 0, wire: hits.map(h => ({ path: h.path, credentials: h.credentials })) };
+        return { ...checks, resilience, checkpoints, scopesInstantiated, components, metadata, cancelled: -3, active: 0, wire: hits.map(h => ({ path: h.path, credentials: h.credentials })) };
       } finally { await page.close(); }
     },
     async close() {

@@ -30,6 +30,24 @@ public final class BrowserFixture {
     }
 
     @JSExport
+    public static String clientLifecycle() { return ClientLifecycle.check(); }
+
+    @JSExport
+    public static int timerDelay() { return EventCallback.delay(); }
+
+    @JSExport
+    public static int timerCallback(int value) { return EventCallback.dispatch(value); }
+
+    @JSExport
+    public static int serialBaudRate(String input) {
+        try {
+            return com.guicedee.cerial.enumerations.BaudRate.from(input).toInt();
+        } catch (IllegalArgumentException invalid) {
+            return -1;
+        }
+    }
+
+    @JSExport
     public static int twice(int value) {
         return Math.multiplyExact(value, 2);
     }

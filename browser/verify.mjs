@@ -13,12 +13,16 @@ const output = local('./target/evidence/');
 await mkdir(output, { recursive: true });
 await rm(output + 'result.json', { force: true });
 const wasm = await readFile(local('./target/bundle/fixture.wasm'));
+const scopes = await readFile(local('./target/bundle/scopes.wasm'));
 const loader = await readFile(local('./target/bundle/fixture.wasm-runtime.js'));
 const html = await readFile(local('./fixture/index.html'));
 const files = new Map([
   ['/', ['text/html', html]],
   ['/host.js', ['application/javascript', await readFile(local('./fixture/host.js'))]],
+  ['/serial.js', ['application/javascript', await readFile(local('./fixture/serial.js'))]],
+  ['/serial-denied', ['text/html', html]],
   ['/worker.js', ['application/javascript', await readFile(local('./fixture/worker.js'))]],
+  ['/scopes.wasm', ['application/wasm', scopes]],
   ['/fixture.wasm', ['application/wasm', wasm]],
   ['/fixture.wasm-runtime.js', ['application/javascript', loader]],
   ['/invalid.wasm', ['application/wasm', Buffer.from('invalid module')]],
@@ -26,6 +30,7 @@ const files = new Map([
 const server = createServer((req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   const file = files.get(path);
+  if (path === '/serial-denied') res.setHeader('Permissions-Policy', 'serial=()');
   res.writeHead(file ? 200 : 404, { 'Content-Type': file?.[0] ?? 'text/plain', 'Cache-Control': 'no-store' });
   res.end(file?.[1] ?? 'Missing fixture');
 });
@@ -33,7 +38,7 @@ server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const url = 'http://127.0.0.1:' + server.address().port;
 const host = await startHostFixture(server, url);
-const result = { status: 'FAIL', wasm: sha256(wasm), loader: sha256(loader), browsers: [] };
+const result = { status: 'FAIL', wasm: sha256(wasm), scopes: sha256(scopes), loader: sha256(loader), browsers: [] };
 try {
   for (const engine of [chromium, firefox]) {
     const browser = await engine.launch(engine === chromium ? { channel: 'chromium' } : {});

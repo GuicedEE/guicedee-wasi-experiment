@@ -236,8 +236,7 @@ public final class GuiceScopeProbe {
         }
     }
 
-    public static void verifyCleanupFailures() throws InterruptedException {
-        Fixture f = new Fixture();
+    private static void verifyCleanupFailures(Fixture f) {
         f.counts.failServiceClose = true; f.counts.failResourceClose = true;
         ManagedRequestScope.Request handle = f.scope.enter();
         f.injector.getInstance(RequestService.class);
@@ -257,6 +256,18 @@ public final class GuiceScopeProbe {
         }
         require(f.counts.closedServices == 2 && f.counts.closedResources == 2 && !f.scope.isActive(), "failed cleanup is exactly once");
         f.counts.failServiceClose = false; f.counts.failResourceClose = false;
+    }
+
+    public static void verifySynchronousCleanup() {
+        Fixture f = new Fixture();
+        verifyCleanupFailures(f);
+        try (var next = f.scope.enter()) { f.injector.getInstance(RequestService.class); }
+        require(f.counts.closedResources == 3 && !f.scope.isActive(), "healthy request after cleanup failure");
+    }
+
+    public static void verifyCleanupFailures() throws InterruptedException {
+        Fixture f = new Fixture();
+        verifyCleanupFailures(f);
         try (var cancelled = f.scope.enter()) {
             f.injector.getInstance(Resource.class);
             Thread.currentThread().interrupt();

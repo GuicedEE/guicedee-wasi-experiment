@@ -1,3 +1,5 @@
+import { grantedPorts } from './serial.js';
+
 // A page owns each request's browser objects. Java receives integer handles and results.
 export function createHost({ document, apiOrigin, getGuest }) {
   let sequence = 0;
@@ -36,6 +38,7 @@ export function createHost({ document, apiOrigin, getGuest }) {
           ws.close();
         }
       }
+      case 7: return grantedPorts(navigator.serial);
       case 6: {
         const worker = new Worker('/worker.js');
         try {
@@ -53,7 +56,8 @@ export function createHost({ document, apiOrigin, getGuest }) {
   }
 
   function start(operation, input) {
-    if (operation < 1 || operation > 6 || (operation === 6 && typeof Worker !== 'function')
+    if (operation < 1 || operation > 7 || (operation === 6 && typeof Worker !== 'function')
+        || (operation === 7 && !navigator.serial)
         || (operation === 5 && typeof WebSocket !== 'function')
         || ([2, 3, 4].includes(operation) && typeof fetch !== 'function')) return -1;
     const handle = ++sequence;

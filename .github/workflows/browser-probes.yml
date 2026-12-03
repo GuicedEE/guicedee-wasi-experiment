@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'browser/**'
+      - 'src/**'
+      - 'pom.xml'
+      - 'classlib/**'
+      - 'metadata/**'
+      - 'compatibility/**'
       - '.mvn/**'
       - 'mvnw'
       - '.github/workflows/browser-probes.yml'
@@ -23,7 +28,7 @@ jobs:
         with:
           node-version: '24.22.1'
       - name: Compile Java and copy the Wasm GC runtime
-        run: ./mvnw -B -ntp -s .mvn/experiment-settings.xml -Dmaven.repo.local=.cache/m2 -f browser/pom.xml clean process-classes
+        run: ./browser/build.sh
       - name: Install pinned browsers
         working-directory: browser
         run: |

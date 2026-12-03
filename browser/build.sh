@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+maven=(./mvnw -B -ntp -s .mvn/experiment-settings.xml -Dmaven.repo.local="$PWD/.cache/m2")
+"${maven[@]}" -f browser/pom.xml clean process-classes
+for module in classlib compatibility metadata; do
+  "${maven[@]}" -f "$module/pom.xml" -DskipTests install
+done
+"${maven[@]}" test
+"${maven[@]}" -Pwasi,guice-compat,classlib-compat,metadata-compat -DskipTests \
+  -Dteavm.version=0.16.0 -Dprobe.mainClass=com.guicedee.wasi.browser.GuiceScopeEntry \
+  -Dprobe.targetType=WEBASSEMBLY_GC -Dprobe.outputDirectory="$PWD/browser/target/bundle" \
+  -Dprobe.targetFileName=scopes.wasm process-classes

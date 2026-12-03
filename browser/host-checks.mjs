@@ -1,3 +1,4 @@
+import { checkComponents } from './component-checks.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
@@ -25,6 +26,21 @@ export async function startHostFixture(server, pageOrigin) {
         await context.addCookies([{ name: 'fixture', value: 'local-test', url: apiOrigin }]);
         await page.goto(pageOrigin + '/?api=' + encodeURIComponent(apiOrigin));
         await page.waitForFunction(() => Boolean(window.probe));
+        const checkpoints = [];
+        page.on('console', message => {
+          if (message.text().startsWith('BROWSER_GUICE_')) checkpoints.push(message.text());
+        });
+        const scopesInstantiated = await page.evaluate(async () => {
+          const scopes = await TeaVM.wasmGC.load('/scopes.wasm');
+          await scopes.exports.main([]);
+          return scopes.instance instanceof WebAssembly.Instance;
+        });
+        assert(scopesInstantiated);
+        assert.deepEqual(checkpoints, [
+          'BROWSER_GUICE_PROVIDERS_SINGLETON_OK', 'BROWSER_GUICE_SCOPE_LIFECYCLE_OK',
+          'BROWSER_GUICE_PROVISION_FAILURES_OK', 'BROWSER_GUICE_CLEANUP_RECOVERY_OK',
+        ]);
+        const components = await checkComponents(page);
         const metadata = await page.evaluate(() => ({
           registered: probe.exports.checkMetadata('com.guicedee.wasi.browser.MetadataFixture$Endpoint'),
           missing: probe.exports.checkMetadata('com.guicedee.missing.Type'),
@@ -47,7 +63,7 @@ export async function startHostFixture(server, pageOrigin) {
         assert(hits.some(h => h.path === '/allowed'));
         assert(hits.some(h => h.path === '/denied'));
         assert(hits.every(h => !h.credentials && h.origin === pageOrigin));
-        return { ...checks, metadata, cancelled: -3, active: 0, wire: hits.map(h => ({ path: h.path, credentials: h.credentials })) };
+        return { ...checks, checkpoints, scopesInstantiated, components, metadata, cancelled: -3, active: 0, wire: hits.map(h => ({ path: h.path, credentials: h.credentials })) };
       } finally { await page.close(); }
     },
     async close() {

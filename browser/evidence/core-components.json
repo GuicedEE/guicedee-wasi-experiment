@@ -1,0 +1,379 @@
+{
+  "status": "PASS",
+  "wasm": "418927d61785c055d66914004072aa258671e835e37a1f9f00e281635328c8de",
+  "scopes": "378406bbe0f3112c1d9666dc013d82ba4e08fbc893ef69e6104212cb3d156dc0",
+  "loader": "4fa1e0e0d686cc6e0a0d111e606cb876f7168bd695d9e3d639e7d5684453089b",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "cases": [
+        {
+          "name": "valid",
+          "status": "Result 42",
+          "guest": {
+            "instantiated": true,
+            "value": 26
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/host.js",
+              "status": 200
+            },
+            {
+              "path": "/serial.js",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm",
+              "status": 200
+            }
+          ],
+          "console": [
+            "GUICED_BROWSER_READY",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          ]
+        },
+        {
+          "name": "missing",
+          "status": "Module load failed",
+          "guest": {
+            "instantiated": false,
+            "value": null
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/host.js",
+              "status": 200
+            },
+            {
+              "path": "/serial.js",
+              "status": 200
+            },
+            {
+              "path": "/missing.wasm",
+              "status": 404
+            }
+          ],
+          "console": [
+            "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          ]
+        },
+        {
+          "name": "invalid",
+          "status": "Module load failed",
+          "guest": {
+            "instantiated": false,
+            "value": null
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/host.js",
+              "status": 200
+            },
+            {
+              "path": "/serial.js",
+              "status": 200
+            },
+            {
+              "path": "/invalid.wasm",
+              "status": 200
+            }
+          ],
+          "console": []
+        },
+        {
+          "name": "missing-import",
+          "status": "Module load failed",
+          "guest": {
+            "instantiated": false,
+            "value": null
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/host.js",
+              "status": 200
+            },
+            {
+              "path": "/serial.js",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm",
+              "status": 200
+            }
+          ],
+          "console": []
+        }
+      ],
+      "host": {
+        "dom": 7,
+        "text": "7",
+        "fetch": 37,
+        "denied": -2,
+        "echo": 23,
+        "worker": 14,
+        "unsupported": -1,
+        "stale": -1,
+        "checkpoints": [
+          "BROWSER_GUICE_PROVIDERS_SINGLETON_OK",
+          "BROWSER_GUICE_SCOPE_LIFECYCLE_OK",
+          "BROWSER_GUICE_PROVISION_FAILURES_OK",
+          "BROWSER_GUICE_CLEANUP_RECOVERY_OK"
+        ],
+        "scopesInstantiated": true,
+        "components": {
+          "events": [
+            "callback-13",
+            "timer-42"
+          ],
+          "delay": 5,
+          "lifecycle": "client lifecycle ok",
+          "baud": 9600,
+          "invalidBaud": -1,
+          "serialAvailable": true,
+          "grantedPorts": 0,
+          "restrictedEnumeration": -4,
+          "chooserWithoutActivation": "SecurityError",
+          "unavailable": -1
+        },
+        "metadata": {
+          "registered": "metadata ok",
+          "missing": "class unavailable"
+        },
+        "cancelled": -3,
+        "active": 0,
+        "wire": [
+          {
+            "path": "/allowed",
+            "credentials": false
+          },
+          {
+            "path": "/denied",
+            "credentials": false
+          },
+          {
+            "path": "/slow",
+            "credentials": false
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "cases": [
+        {
+          "name": "valid",
+          "status": "Result 42",
+          "guest": {
+            "instantiated": true,
+            "value": 26
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/host.js",
+              "status": 200
+            },
+            {
+              "path": "/serial.js",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm",
+              "status": 200
+            }
+          ],
+          "console": [
+            "GUICED_BROWSER_READY"
+          ]
+        },
+        {
+          "name": "missing",
+          "status": "Module load failed",
+          "guest": {
+            "instantiated": false,
+            "value": null
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/host.js",
+              "status": 200
+            },
+            {
+              "path": "/serial.js",
+              "status": 200
+            },
+            {
+              "path": "/missing.wasm",
+              "status": 404
+            }
+          ],
+          "console": []
+        },
+        {
+          "name": "invalid",
+          "status": "Module load failed",
+          "guest": {
+            "instantiated": false,
+            "value": null
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/host.js",
+              "status": 200
+            },
+            {
+              "path": "/serial.js",
+              "status": 200
+            },
+            {
+              "path": "/invalid.wasm",
+              "status": 200
+            }
+          ],
+          "console": []
+        },
+        {
+          "name": "missing-import",
+          "status": "Module load failed",
+          "guest": {
+            "instantiated": false,
+            "value": null
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/host.js",
+              "status": 200
+            },
+            {
+              "path": "/serial.js",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm",
+              "status": 200
+            }
+          ],
+          "console": []
+        }
+      ],
+      "host": {
+        "dom": 7,
+        "text": "7",
+        "fetch": 37,
+        "denied": -2,
+        "echo": 23,
+        "worker": 14,
+        "unsupported": -1,
+        "stale": -1,
+        "checkpoints": [
+          "BROWSER_GUICE_PROVIDERS_SINGLETON_OK",
+          "BROWSER_GUICE_SCOPE_LIFECYCLE_OK",
+          "BROWSER_GUICE_PROVISION_FAILURES_OK",
+          "BROWSER_GUICE_CLEANUP_RECOVERY_OK"
+        ],
+        "scopesInstantiated": true,
+        "components": {
+          "events": [
+            "callback-13",
+            "timer-42"
+          ],
+          "delay": 5,
+          "lifecycle": "client lifecycle ok",
+          "baud": 9600,
+          "invalidBaud": -1,
+          "serialAvailable": true,
+          "grantedPorts": 0,
+          "restrictedEnumeration": 0,
+          "chooserWithoutActivation": "SecurityError",
+          "unavailable": -1
+        },
+        "metadata": {
+          "registered": "metadata ok",
+          "missing": "class unavailable"
+        },
+        "cancelled": -3,
+        "active": 0,
+        "wire": [
+          {
+            "path": "/allowed",
+            "credentials": false
+          },
+          {
+            "path": "/denied",
+            "credentials": false
+          },
+          {
+            "path": "/slow",
+            "credentials": false
+          }
+        ]
+      }
+    }
+  ]
+}

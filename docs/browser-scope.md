@@ -1,6 +1,6 @@
 # Browser WebAssembly scope
 
-The owner approved issue #4’s initial target and host boundaries on 3 December 2026. The first browser qualification target is **Google Chrome for Testing 159.0.8154.6 on Linux x86-64** (Playwright Chromium build 1255). Issue #6 requires this browser and an approved secondary browser to pass the same runnable fixture. Firefox 159.0 is the proposed secondary engine in the same Playwright tooling release.
+The owner approved issue #4’s initial target and host boundaries on 3 December 2026. The first browser qualification target is **Google Chrome for Testing 159.0.8154.6 on Linux x86-64** (Playwright Chromium build 1255). Issue #6 requires this browser and an approved secondary browser to pass the same runnable fixture. The owner approved **Firefox 159.0 on Linux x86-64** (Playwright build 1572) as the secondary browser. Both engines passed the valid, missing and invalid module cases. [Browser qualification run](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47203062672)
 
 Ship a TeaVM Wasm GC module with its matching JavaScript runtime. Serve both from the fixture origin over loopback HTTP, with `application/wasm` for the module. The page loads the module and calls an exported Java method with a fixture input. Record the returned value, browser and compiler versions, module and loader hashes, and an unsuccessful load with the module withheld. The compiler pin and runnable fixture belong to #6. [TeaVM loader API](https://teavm.org/docs/wasm-gc-backend/loader.html)
 

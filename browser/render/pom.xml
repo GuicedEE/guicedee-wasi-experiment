@@ -11,7 +11,7 @@
   </repositories>
   <dependencies>
     <dependency>
-      <groupId>com.jwebmp</groupId><artifactId>jwebmp-client</artifactId><version>2.0.3-20261129.205345-2</version>
+      <groupId>com.jwebmp</groupId><artifactId>jwebmp-client</artifactId><version>2.0.3-20261203.222641-3</version>
       <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions>
     </dependency>
     <dependency>

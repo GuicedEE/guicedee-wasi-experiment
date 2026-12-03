@@ -1,0 +1,3 @@
+com.guicedee.wasi.browser.MetadataFixture$Provider
+# Duplicate registration models a merged service descriptor.
+com.guicedee.wasi.browser.MetadataFixture$Provider

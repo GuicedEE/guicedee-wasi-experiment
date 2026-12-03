@@ -25,6 +25,11 @@ export async function startHostFixture(server, pageOrigin) {
         await context.addCookies([{ name: 'fixture', value: 'local-test', url: apiOrigin }]);
         await page.goto(pageOrigin + '/?api=' + encodeURIComponent(apiOrigin));
         await page.waitForFunction(() => Boolean(window.probe));
+        const metadata = await page.evaluate(() => ({
+          registered: probe.exports.checkMetadata('com.guicedee.wasi.browser.MetadataFixture$Endpoint'),
+          missing: probe.exports.checkMetadata('com.guicedee.missing.Type'),
+        }));
+        assert.deepEqual(metadata, { registered: 'metadata ok', missing: 'class unavailable' });
         const checks = await page.evaluate(async () => ({
           dom: await host.request(1, 7), text: document.querySelector('#host-output').textContent,
           fetch: await host.request(2, 0), denied: await host.request(3, 0),
@@ -42,7 +47,7 @@ export async function startHostFixture(server, pageOrigin) {
         assert(hits.some(h => h.path === '/allowed'));
         assert(hits.some(h => h.path === '/denied'));
         assert(hits.every(h => !h.credentials && h.origin === pageOrigin));
-        return { ...checks, cancelled: -3, active: 0, wire: hits.map(h => ({ path: h.path, credentials: h.credentials })) };
+        return { ...checks, metadata, cancelled: -3, active: 0, wire: hits.map(h => ({ path: h.path, credentials: h.credentials })) };
       } finally { await page.close(); }
     },
     async close() {

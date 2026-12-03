@@ -21,6 +21,15 @@ public final class BrowserFixture {
     }
 
     @JSExport
+    public static String checkMetadata(String className) throws Exception {
+        try {
+            return MetadataFixture.check(className);
+        } catch (ClassNotFoundException absent) {
+            return "class unavailable";
+        }
+    }
+
+    @JSExport
     public static int twice(int value) {
         return Math.multiplyExact(value, 2);
     }

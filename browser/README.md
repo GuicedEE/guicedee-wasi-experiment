@@ -26,3 +26,9 @@ The Wasm import `guicedHost.start(operation: i32, input: i32) -> i32` returns a 
 | 6 · Worker | Posts a number to a dedicated browser worker, receives its incremented value and terminates the worker. |
 
 The verifier withholds the import to exercise a failed instantiation. It also checks an unsupported operation, a stale callback and an empty request table after cancellation. Host checks run with the same build and test commands as the loader checks. The server binds ephemeral loopback ports and closes both listeners after the run.
+
+## AOT metadata
+
+The Java fixture registers one method on an explicit class token and one text resource through TeaVM's reflection and resource policies. Inside Wasm it invokes the registered method, reads its runtime annotation, checks that an unregistered method is inaccessible, reads the resource, and rejects an unknown class and a missing resource. Real Java ServiceLoader discovery deduplicates two entries for the same provider. Broad dynamic class discovery and dynamic proxies have separate compatibility requirements. The standalone Guice reflection backport runs on a different backend.
+
+The two clean local builds of this fixture produced identical Wasm and loader hashes. The [browser observations](evidence/metadata.json) record the bundle identity and each engine's metadata results. Use the clean build and verification commands above for either run.

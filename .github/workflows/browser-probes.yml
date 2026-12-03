@@ -1,0 +1,55 @@
+name: Browser Wasm qualification
+on:
+  pull_request:
+    paths:
+      - 'browser/**'
+      - '.mvn/**'
+      - 'mvnw'
+      - '.github/workflows/browser-probes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '25.0.5+8'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.22.1'
+      - name: Compile Java and copy the Wasm GC runtime
+        run: ./mvnw -B -ntp -s .mvn/experiment-settings.xml -Dmaven.repo.local=.cache/m2 -f browser/pom.xml clean process-classes
+      - name: Install pinned browsers
+        working-directory: browser
+        run: |
+          npm ci
+          npx --no-install playwright install --with-deps chromium firefox
+      - name: Record build identity
+        working-directory: browser
+        run: |
+          mkdir -p target/evidence
+          {
+            git rev-parse HEAD
+            java -version 2>&1
+            ../mvnw --version
+            node --version
+            npx --no-install playwright --version
+            sha256sum pom.xml package-lock.json target/bundle/*.wasm target/bundle/*.js
+          } > target/evidence/build.txt
+      - name: Exercise the browser fixtures
+        working-directory: browser
+        run: npm test
+      - name: Preserve the bundle, results and traces
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: browser-wasm-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            browser/target/bundle/
+            browser/target/evidence/
+          if-no-files-found: warn

@@ -6,8 +6,9 @@ maven=(./mvnw -B -ntp -s .mvn/experiment-settings.xml -Dmaven.repo.local="$PWD/.
 for module in classlib compatibility metadata; do
   "${maven[@]}" -f "$module/pom.xml" -DskipTests install
 done
-"${maven[@]}" test
+"${maven[@]}" clean test
 "${maven[@]}" -Pwasi,guice-compat,classlib-compat,metadata-compat -DskipTests \
   -Dteavm.version=0.16.0 -Dprobe.mainClass=com.guicedee.wasi.browser.GuiceScopeEntry \
   -Dprobe.targetType=WEBASSEMBLY_GC -Dprobe.outputDirectory="$PWD/browser/target/bundle" \
   -Dprobe.targetFileName=scopes.wasm process-classes
+(cd .cache/m2 && sha256sum --check ../../browser/guiced-inputs.sha256)

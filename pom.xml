@@ -11,7 +11,7 @@
     <maven.compiler.target>25</maven.compiler.target>
     <maven.compiler.parameters>true</maven.compiler.parameters>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <guicedee.version>2.5.1</guicedee.version>
+    <guiced.services.version>2.7.0-20261129.185613-6</guiced.services.version>
     <jackson.version>3.3.0</jackson.version>
     <teavm.version>0.13.0</teavm.version>
     <compiler.fix.version>0.16.0-guicedee-wasi-2</compiler.fix.version>
@@ -23,10 +23,16 @@
     <probe.outputDirectory>${project.build.directory}/wasi/${probe}</probe.outputDirectory>
     <probe.targetFileName>${probe}.wasm</probe.targetFileName>
   </properties>
+  <repositories>
+    <repository>
+      <id>guicednet-snapshots</id><url>https://maven.guiced.net/snapshots/</url>
+      <releases><enabled>false</enabled></releases>
+      <snapshots><enabled>true</enabled><checksumPolicy>fail</checksumPolicy></snapshots>
+    </repository>
+  </repositories>
   <dependencyManagement><dependencies>
     <dependency>
-      <groupId>com.guicedee</groupId><artifactId>guicedee-bom</artifactId><version>${guicedee.version}</version>
-      <type>pom</type><scope>import</scope>
+      <groupId>guiced.net.services</groupId><artifactId>aopalliance-core</artifactId><version>${guiced.services.version}</version>
     </dependency>
   </dependencies></dependencyManagement>
   <dependencies>
@@ -34,7 +40,7 @@
     <dependency><groupId>tools.jackson.core</groupId><artifactId>jackson-core</artifactId><version>${jackson.version}</version></dependency>
     <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-annotations</artifactId><version>2.22</version></dependency>
     <dependency><groupId>org.teavm</groupId><artifactId>teavm-interop</artifactId><version>${teavm.version}</version><scope>provided</scope></dependency>
-    <dependency><groupId>com.guicedee.modules.services</groupId><artifactId>guice</artifactId></dependency>
+    <dependency><groupId>guiced.net.services</groupId><artifactId>guice</artifactId><version>${guiced.services.version}</version></dependency>
     <dependency><groupId>jakarta.inject</groupId><artifactId>jakarta.inject-api</artifactId><version>2.0.1</version></dependency>
     <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>${junit.version}</version><scope>test</scope></dependency>
     <dependency><groupId>org.mockito</groupId><artifactId>mockito-core</artifactId><version>${mockito.version}</version><scope>test</scope></dependency>

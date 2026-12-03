@@ -1,0 +1,7 @@
+{
+  "name": "guiced-browser-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node verify.mjs" },
+  "devDependencies": { "playwright": "1.65.2" }
+}

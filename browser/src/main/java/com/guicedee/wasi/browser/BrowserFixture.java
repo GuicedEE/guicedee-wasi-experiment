@@ -1,0 +1,17 @@
+package com.guicedee.wasi.browser;
+
+import org.teavm.jso.JSExport;
+
+public final class BrowserFixture {
+    private BrowserFixture() {
+    }
+
+    public static void main(String[] args) {
+        System.out.println("GUICED_BROWSER_READY");
+    }
+
+    @JSExport
+    public static int twice(int value) {
+        return Math.multiplyExact(value, 2);
+    }
+}

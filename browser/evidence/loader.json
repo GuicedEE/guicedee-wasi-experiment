@@ -1,0 +1,164 @@
+{
+  "status": "PASS",
+  "wasm": "9f1ce75cfb1db8044680318ee58bb068d79d4644333897f565589cb8f2819064",
+  "loader": "4fa1e0e0d686cc6e0a0d111e606cb876f7168bd695d9e3d639e7d5684453089b",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "cases": [
+        {
+          "name": "valid",
+          "status": "Result 42",
+          "guest": {
+            "instantiated": true,
+            "value": 26
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm",
+              "status": 200
+            }
+          ],
+          "console": [
+            "GUICED_BROWSER_READY",
+            "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          ]
+        },
+        {
+          "name": "missing",
+          "status": "Module load failed",
+          "guest": {
+            "instantiated": false,
+            "value": null
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/missing.wasm",
+              "status": 404
+            }
+          ],
+          "console": [
+            "Failed to load resource: the server responded with a status of 404 (Not Found)"
+          ]
+        },
+        {
+          "name": "invalid",
+          "status": "Module load failed",
+          "guest": {
+            "instantiated": false,
+            "value": null
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/invalid.wasm",
+              "status": 200
+            }
+          ],
+          "console": []
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "cases": [
+        {
+          "name": "valid",
+          "status": "Result 42",
+          "guest": {
+            "instantiated": true,
+            "value": 26
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm",
+              "status": 200
+            }
+          ],
+          "console": [
+            "GUICED_BROWSER_READY"
+          ]
+        },
+        {
+          "name": "missing",
+          "status": "Module load failed",
+          "guest": {
+            "instantiated": false,
+            "value": null
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/missing.wasm",
+              "status": 404
+            }
+          ],
+          "console": []
+        },
+        {
+          "name": "invalid",
+          "status": "Module load failed",
+          "guest": {
+            "instantiated": false,
+            "value": null
+          },
+          "responses": [
+            {
+              "path": "/",
+              "status": 200
+            },
+            {
+              "path": "/fixture.wasm-runtime.js",
+              "status": 200
+            },
+            {
+              "path": "/invalid.wasm",
+              "status": 200
+            }
+          ],
+          "console": []
+        }
+      ]
+    }
+  ]
+}

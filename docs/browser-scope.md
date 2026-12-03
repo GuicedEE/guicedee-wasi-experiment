@@ -54,9 +54,9 @@ The unit of scope is the Maven subproject in the DevelopmentSuite `guicedee` pro
 
 | Scope | Issue | Fixture or role |
 | --- | --- | --- |
-| `GuicedEE/mcp` | #32 | The board explicitly includes this module outside the pinned reactor profile. Initialize a browser Fetch/SSE client and make one harmless typed call to a fixture host. |
-| Plain JWebMP and Bootstrap | #33 | Compare HTML/CSS with JVM output and check a Wasm-backed DOM interaction. Independently exercise badge styling and collapse with matching Bootstrap assets. |
-| JWebMP Angular | #37 | Generate source and run Angular AOT on the build host. In the browser, exercise a UI action that calls the loaded Wasm module and assert its result. |
+| `GuicedEE/mcp` | #32 | Excluded from the 2.7.0-SNAPSHOT delivery by owner decision on 4 December 2026. |
+| Plain JWebMP and Bootstrap | #33 | Compare HTML/CSS with JVM output and check a Wasm-backed DOM interaction. Independently exercise badge styling and collapse with the approved Bootstrap 5.3.8 assets in a fresh public fixture. |
+| JWebMP Angular | #37 | Generate source for the approved public fixture and run Angular 22.2.6 AOT with CLI 22.2.7 and TypeScript 6.0.3 on the build host. In the browser, exercise a UI action that calls the loaded Wasm module and assert its result. |
 | Parent POMs, BOMs, Maven plugins and native packagers | — | Build metadata and tooling. Record resolved runtime dependencies separately for each candidate. |
 | DevSuite services wrappers, examples, TCKs, websites and IDE tooling | — | Attribute wrappers linked by a candidate to that fixture's classpath. Examples and TCKs supply reference behavior. Documentation, site delivery and IDE integration have separate project issues. |
 

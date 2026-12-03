@@ -1,6 +1,6 @@
 # GuicedEE WASI experiment
 
-Java 25 fixtures for Guiced browser WebAssembly and standalone WASI. The [Guiced 2.7.0-SNAPSHOT support matrix](docs/browser-candidate-2.7.0-snapshot.md) lists the qualified browser and JVM components, exact bundle hashes, hosted traces and reproduction commands.
+Java 25 fixtures for Guiced browser WebAssembly and standalone WASI. The [Guiced 2.7.0-SNAPSHOT support matrix](docs/browser-candidate-2.7.0-snapshot.md) lists the qualified browser components, standalone Guice probes, JVM comparisons, hosted hashes and reproduction commands.
 
 **Current result.** The TeaVM 0.16 C → wasi-sdk route runs the real Guice
 constructor, provider, singleton, scope and registered method-interception probes in Wasmtime with Guiced **2.7.0-SNAPSHOT**. Two separate WASI HTTP components

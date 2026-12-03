@@ -1,13 +1,15 @@
-# Guiced 2.7.0-SNAPSHOT browser support matrix
+# Guiced 2.7.0-SNAPSHOT browser and standalone WASI support matrix
 
-Chrome for Testing **159.0.8154.6** and Firefox **159.0** passed the same browser suite on Linux x86-64 at revision `7358a2e2644aca284162d7d89b14cf6ad49c8cf0`. Both engines instantiated the Wasm module and exercised Java, browser APIs and the fixture services. All Guiced inputs use the 2.7.0-SNAPSHOT line, pinned by timestamp and JAR SHA-256. [Frozen source](https://github.com/GuicedEE/guicedee-wasi-experiment/tree/7358a2e2644aca284162d7d89b14cf6ad49c8cf0) · [Hosted result and Playwright traces](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47216452532) · [Dependency checksums](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/guiced-inputs.sha256)
+Chrome for Testing **159.0.8154.6** and Firefox **159.0** passed the browser suite on Linux x86-64 at revision `c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0`. The standalone WASI workflow passed **11 of 11 jobs** at the same revision, including all five Guice compiler probes. Both workflows used timestamped Guiced 2.7.0-SNAPSHOT dependencies. [Tested source](https://github.com/GuicedEE/guicedee-wasi-experiment/tree/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0) · [Hosted browser run](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222369029) · [Hosted WASI run](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222370009)
+
+The browser renderer used JWebMP client `2.0.3-20261203.222641-3` (JAR SHA-256 `2e5245241a7e3daabbd2cd6b2548a00a3307686190ce22aac46b1e0e4c6fb6f2`). Both engines verified the Bootstrap 5.3.8 badge and collapse, then displayed 1, 2 and 4 as two Angular button clicks invoked Wasm. [Renderer dependency checksums](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/browser/render/inputs.sha256) · [Guiced dependency checksums](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/browser/guiced-inputs.sha256)
 
 ## Reproduction and build identity
 
-The Ubuntu 24.04 run used Temurin 25.0.5+8, Maven 4.0.0-rc-7, Node 24.22.1, Playwright 1.65.2 and TeaVM 0.16.0 for browser Wasm GC. The standalone rendering comparison used TeaVM 0.13.0 and Wasmtime 50.0.1. Build from the frozen revision using the following commands. [Build script](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/build.sh) · [Hosted workflow](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/.github/workflows/browser-probes.yml)
+The Ubuntu 24.04 run used Temurin 25.0.5+8, Maven 4.0.0-rc-7, Node 24.22.1, Playwright 1.65.2 and TeaVM 0.16.0 for browser Wasm GC. The standalone rendering comparison used TeaVM 0.13.0 and Wasmtime 50.0.1. Build from the tested revision using the following commands. [Build script](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/browser/build.sh) · [Hosted workflow](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/.github/workflows/browser-probes.yml)
 
 ```sh
-git checkout 7358a2e2644aca284162d7d89b14cf6ad49c8cf0
+git checkout c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0
 ./browser/build.sh
 cd browser
 npm ci
@@ -18,17 +20,17 @@ npm test
 | Hosted output | SHA-256 |
 | --- | --- |
 | `target/bundle/fixture.wasm` | `780a98ce8f68324e0f295961ff9456084a036730526c1792bc5953f0f20b6ccf` |
-| `target/bundle/scopes.wasm` | `d08d91e94241b4c4a7ebb694106684d4a265d1dea65a440bf02c8c7687d894d2` |
+| `target/bundle/scopes.wasm` | `3c5a7b5e5e0fe391f46a55fba82a8acc09aaec32e39e33ac5b22be6f4b40b7f0` |
 | `target/bundle/fixture.wasm-runtime.js` | `4fa1e0e0d686cc6e0a0d111e606cb876f7168bd695d9e3d639e7d5684453089b` |
 | `target/bundle/readiness.js` | `247df9fa8c2ced1fd8772e9b4563fae9b289abae6d1ccf70fef895c30fd9de4f` |
 | `render/target/render.wasm` | `4da05fab17a894e45361d572d19adb4c9d3041d5772e57b1122664bb42ff59c7` |
 | `render/target/generated/component.ts` | `82418f95770dc12ae4982cb1646df985ae2a8955e58dfb93914d4109ea9a1b1e` |
 
-The [hosted artifact](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47216452532/artifacts/15778508431) includes the compiled Angular application, module bytes, build identity, results and browser traces. GitHub records archive SHA-256 `eb76a63527455b9dbf09e9e4de4f9b9656da667b528dfd1d47775bb341bbfa50`. The [committed local observations](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/evidence/core-components.json) provide a durable per-engine comparison. The local and hosted builds record their own binary identities.
+The hosted archive includes the Angular production build, Wasm modules, build identity, per-engine results and Playwright traces. Its SHA-256 is `3cef9ec30ddbade8abbf8588aff4c13dd8efffa9e807683829bd4e2ad6877649`. The original Project 9 candidate at `7358a2e` has its own archived matrix and binary hashes. [Current browser artifact](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222369029/artifacts/15781219524) · [Original candidate matrix](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/ec6523a0585740e02a6ccee46de5b87c71c7c9f8/docs/browser-candidate-2.7.0-snapshot.md)
 
-## Qualified components
+## Qualified browser components
 
-Each row describes the behavior exercised in both browsers. Browser Wasm uses a JavaScript host for browser APIs. The [fixture guide](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/7358a2e2644aca284162d7d89b14cf6ad49c8cf0/browser/README.md) describes the input and failure cases in detail.
+Each row describes the behavior exercised in both browsers. Browser Wasm uses a JavaScript host for browser APIs. The [fixture guide](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/browser/README.md) describes the input and failure cases in detail.
 
 | Issue and component | Execution and observed boundary |
 | --- | --- |
@@ -64,6 +66,29 @@ Each row describes the behavior exercised in both browsers. Browser Wasm uses a 
 | [#36 Metrics](https://github.com/GuicedEE/guicedee-wasi-experiment/issues/36) | The page and fixture collector count accepted observations and check opt-out and rejected fields. |
 | [#37 JWebMP Angular](https://github.com/GuicedEE/guicedee-wasi-experiment/issues/37) | The host generates component members and AOT-builds Angular 22.2.6 with CLI/build 22.2.7 and TypeScript 6.0.3. Two button clicks call Wasm and display 1, 2, 4. |
 | [#38 Consul](https://github.com/GuicedEE/guicedee-wasi-experiment/issues/38) | The published JVM endpoint resolver uses a disposable Consul protocol fixture. The browser receives the scoped catalog path. Cluster credentials and registration belong to the service. |
+
+## Standalone Guice probes
+
+All five probes compiled the pinned Guice and AOP Alliance artifacts (`2.7.0-20261129.185613-6`) with the TeaVM 0.16.0 C backend, compiler backport revision 2 and wasi-sdk 34. Wasmtime 50.0.1 ran each command module and the runner checked its success output. The plain `baseline` job separately exercised TeaVM 0.13.0 direct WASI. [Workflow results](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222370009) · [Probe runner](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/scripts/run_probe.py)
+
+| Passing probe | Behavior verified in Wasmtime | Hosted module SHA-256 |
+| --- | --- | --- |
+| [`guice-minimal`](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222370009/job/144669011090) | Guice injected the constructor dependency using the maintained C backend. | `271188ceca8a2a80b0271e6e6120084b2cc481ac236627b3559936ce7f422d69` |
+| [`c-guice-minimal`](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222370009/job/144669011272) | The original C constructor probe independently compiled and ran the same injection fixture. | `57396a08412735a7e450f6880baf7ac82d175a8ca3d7b7729aafb35af3264d2f` |
+| [`c-guice-compat`](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222370009/job/144669011149) | Constructor injection, reflective invocation, generic field metadata and exception propagation passed in one module. | `7ffa402a757e933db3a9120f539ffa9f0e3f7f99b4371eced52fae94cabdea06` |
+| [`c-guice-classlib`](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222370009/job/144669010759) | Constructor injection, FIFO queues, atomic updates and cooperative locking passed. Unsupported lock operations reached their expected rejection paths. | `43973634117c8faf629213b58949b14570ee0ce9254ed3a07c9eb5a28a60475d` |
+| [`guice`](https://github.com/GuicedEE/guicedee-wasi-experiment/actions/runs/47222370009/job/144667674229) | Guice resolved a provider, reused a singleton and isolated request scopes. Two injectors applied independent callbacks to the registered method. | `f45d210a36d7d8b0ba50ca566a4b4ad098959f8da94691be17e36d65d35ead7c` |
+
+Interception is qualified for `GuiceProbe.Service.value()` in the standalone `guice` probe. The build JVM generated the enhancer for that method. In Wasmtime, one injector called through to the injected service and the other returned early. Additional intercepted types or methods require build-time registration. Browser injection coverage is recorded in the browser component table above. [Probe assertions](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/src/main/java/com/guicedee/wasi/experiment/GuiceProbe.java)
+
+To reproduce the five probes, run from the tested checkout with JDK 25 and Python 3.12 or newer. Each invocation writes its manifest and execution log under `target/evidence/<probe>/`. [Build prerequisites](https://github.com/GuicedEE/guicedee-wasi-experiment/blob/c8c0dfb34dc5b628182d0cbe9f863d08b448a0a0/README.md#reproduce)
+
+```sh
+ulimit -s 32768
+for probe in guice-minimal c-guice-minimal c-guice-compat c-guice-classlib guice; do
+  python3 scripts/run_probe.py "$probe" || exit 1
+done
+```
 
 ## Portable and JVM comparisons
 
